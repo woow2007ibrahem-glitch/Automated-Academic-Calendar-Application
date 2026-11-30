@@ -1,0 +1,1379 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>تقويمي · myCalendar</title>
+<style>
+@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(fonts/plex-ar-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";font-weight:600;font-display:swap;src:url(fonts/plex-ar-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";font-weight:700;font-display:swap;src:url(fonts/plex-ar-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(fonts/plex-la-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(fonts/plex-la-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:"Plex Arabic";font-weight:600;font-display:swap;src:url(fonts/plex-la-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:"Plex Arabic";font-weight:700;font-display:swap;src:url(fonts/plex-la-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD}
+:root{
+ --font:"Plex Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+ --bg:#E8F0EC;--surface:#FFFFFF;--soft:#F2F7F4;--ink:#0F241C;--muted:#4A5C54;--line:#DCE6E1;
+ --pri:#0B6B4F;--on-pri:#FFFFFF;--pri-soft:#E2F2EB;--pri-ink:#0B6B4F;--edge:#6F8A80;--off:#6F8A80;
+ --hd:#0B6B4F;--hd-ink:#FFFFFF;--hd-sub:#D7EDE4;--hd-edge:#CFE6DC;--hero-dt:#08563F;
+ --chg-bg:#FFF2D1;--chg:#7A4A00;--err:#B42318;--err-bg:#FDECEA;--ok:#13703F;--ok-bg:#E5F3EB;
+ --exam:#1F4FB8;--quiz:#7A3FC2;--due:#9A4500;
+ --sh:0 1px 2px rgba(11,60,44,.06),0 8px 24px rgba(11,60,44,.08);
+ --r:18px;--fs:16px;
+ color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#06100C;--surface:#0D1914;--soft:#13241D;--ink:#E7F2ED;--muted:#A3B8AE;--line:#21362C;
+ --pri:#4FD1A1;--on-pri:#062319;--pri-soft:#123528;--pri-ink:#4FD1A1;--edge:#6A8579;--off:#6A8579;
+ --hd:#0A4535;--hd-ink:#FFFFFF;--hd-sub:#CFE6DC;--hd-edge:#9CC2B2;--hero-dt:#3DB38A;
+ --chg-bg:#3A2D0E;--chg:#F3C96B;--err:#FF8A80;--err-bg:#3B1A18;--ok:#7BD8A2;--ok-bg:#12301F;
+ --exam:#94B4FF;--quiz:#CDA8FF;--due:#FFB46E;--sh:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#06100C;--surface:#0D1914;--soft:#13241D;--ink:#E7F2ED;--muted:#A3B8AE;--line:#21362C;
+ --pri:#4FD1A1;--on-pri:#062319;--pri-soft:#123528;--pri-ink:#4FD1A1;--edge:#6A8579;--off:#6A8579;
+ --hd:#0A4535;--hd-ink:#FFFFFF;--hd-sub:#CFE6DC;--hd-edge:#9CC2B2;--hero-dt:#3DB38A;
+ --chg-bg:#3A2D0E;--chg:#F3C96B;--err:#FF8A80;--err-bg:#3B1A18;--ok:#7BD8A2;--ok-bg:#12301F;
+ --exam:#94B4FF;--quiz:#CDA8FF;--due:#FFB46E;--sh:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}
+:root.lofi{--font:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+ --bg:#EDEDED;--surface:#FFFFFF;--soft:#F2F2F2;--ink:#111111;--muted:#4D4D4D;--line:#9E9E9E;
+ --pri:#3B3B3B;--on-pri:#FFFFFF;--pri-soft:#E6E6E6;--pri-ink:#111111;--edge:#6B6B6B;--off:#6B6B6B;--hd:#E2E2E2;--hd-ink:#111111;--hd-sub:#333333;--hd-edge:#6B6B6B;--hero-dt:#C4C4C4;--chg-bg:#E3E3E3;--chg:#111111;--err:#111111;--err-bg:#E3E3E3;--ok:#111111;--ok-bg:#E8E8E8;
+ --exam:#333;--quiz:#333;--due:#333;--sh:none;--r:6px;color-scheme:light}
+:root.big{--fs:18.5px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs);line-height:1.55;display:flex;justify-content:center;padding:16px}
+.wrap{position:relative;width:100%;max-width:420px}
+.app{position:relative;width:100%;min-height:min(860px,calc(100dvh - 32px));background:var(--surface);border:1px solid var(--line);border-radius:28px;display:flex;flex-direction:column;box-shadow:var(--sh)}
+@media (max-width:480px){body{padding:0}.app{border-radius:0;border:0;min-height:100dvh;box-shadow:none}}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* header */
+.hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:10px 10px 10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--hd);color:var(--hd-ink);border-radius:28px 28px 0 0}
+@media (max-width:480px){.hd{border-radius:0}}
+.hd .ttl{flex:1;min-width:0;line-height:1.25;padding-inline:4px}
+.hd .ttl b{display:block;font-size:17px;font-weight:700}
+.hd .ttl small{display:block;color:var(--hd-sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--edge);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;font:inherit;font-size:14px;font-weight:700;padding:0;position:relative}
+.ib[aria-pressed="true"]{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
+.ib .lb{display:none}
+.hd .ib{background:transparent;color:var(--hd-ink);border-color:var(--hd-edge)}
+.hd .ib[aria-pressed="true"]{background:var(--hd-ink);color:var(--hd);border-color:var(--hd-ink)}
+.hd :focus-visible{outline-color:var(--hd-ink)}
+.hd .mark{background:var(--hd-ink);color:var(--hd)}
+.lofi .ib .ic{display:none}.lofi .ib .lb{display:block;font-size:10.5px;line-height:1.1;text-align:center;padding:2px}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--pri);color:var(--on-pri);display:grid;place-items:center;flex:none}
+.lofi .mark{background:#D0D0D0;color:#111}.lofi main .ic,.lofi .mark .ic{display:none}.lofi .okc .ic{display:block}
+/* main */
+main{flex:1;padding:18px 18px 24px;display:flex;flex-direction:column}
+h1{font-size:23px;line-height:1.35;font-weight:700;margin:0 0 6px;outline:none}
+h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible{outline:none}
+.static .hd,.static .tabs{position:relative}
+h2{font-size:16.5px;font-weight:700;margin:24px 0 8px}
+p{margin:0}
+.mut{color:var(--muted)}
+.sm{font-size:14px}
+.code{font-weight:700;letter-spacing:.2px;unicode-bidi:isolate;white-space:nowrap}
+.sp{flex:1;min-height:14px}
+a{color:var(--pri)}
+button{font-family:inherit}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1px solid var(--edge);background:var(--surface);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none}
+.btn.p{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
+.btn.sm2{min-height:44px;font-size:15px;width:auto;padding:8px 14px}
+.btn:disabled{opacity:.5;cursor:default}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.lofi :focus-visible{outline-color:#000}
+.card{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:var(--r);padding:13px 15px;margin-top:10px;cursor:pointer;font:inherit;line-height:1.45;text-decoration:none}
+.card:hover{background:var(--soft)}
+.card .bd{flex:1;min-width:0}
+.card b{display:block;font-size:16px}
+.card small{display:block;color:var(--muted);font-size:14px}
+.card .chev{flex:none;color:var(--muted)}
+.dt{flex:none;width:54px;text-align:center;border-radius:14px;background:var(--pri-soft);color:var(--pri-ink);padding:7px 2px;line-height:1.15}
+.dt span{display:block;font-size:12px;color:var(--pri-ink);font-weight:600}
+.dt strong{display:block;font-size:20px}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--soft);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.chip.chg{background:var(--chg-bg);color:var(--chg);border-color:transparent}
+.chip.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.chip.k-exam{color:var(--exam)}.chip.k-quiz{color:var(--quiz)}.chip.k-due{color:var(--due)}
+.lofi .chip.k-exam,.lofi .chip.k-quiz,.lofi .chip.k-due{color:#111}
+.alertc{border:2px solid var(--chg);background:var(--chg-bg)}
+.lofi .alertc{border:3px solid #111;background:#E3E3E3}
+.alertc .chg{background:var(--surface)}
+.hero{background:var(--pri);color:var(--on-pri);border:0}
+.hero small,.hero .chev{color:inherit;opacity:.9}
+.hero .dt{background:var(--hero-dt);color:inherit}.hero .dt span{color:inherit}
+.lofi .hero{background:#D6D6D6;color:#111}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:12px;background:var(--soft)}
+.lbl{font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.wn{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline}
+.wn .k{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;min-width:42px}
+.wn .was{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.wn .now{font-size:19px;font-weight:700}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:12px;overflow:hidden;margin-top:12px}
+.seg button{min-height:40px;padding:6px 14px;border:0;background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.seg button[aria-pressed="true"],.seg button[aria-checked="true"]{background:var(--pri);color:var(--on-pri)}
+.lofi .seg button[aria-pressed="true"],.lofi .seg button[aria-checked="true"]{background:#3B3B3B;color:#fff}
+.seg.full{display:flex;width:100%}.seg.full button{flex:1}
+ul.ch{list-style:none;margin:0;padding:0}
+ul.ch li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.ch li:last-child{border-bottom:0}
+ul.ch .n{flex:none;width:30px;height:30px;border-radius:9px;background:var(--pri-soft);color:var(--pri-ink);display:grid;place-items:center;font-weight:700;font-size:14px}
+ul.ch li .t{flex:1}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:16px;text-align:start;cursor:pointer}
+.sw .st{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted)}
+.tg{width:46px;height:28px;border-radius:14px;background:var(--off);position:relative;flex:none}
+.tg::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:inset .15s}
+.sw[aria-checked="true"] .tg{background:var(--pri)}
+.sw[aria-checked="true"] .tg::after{inset-inline-start:21px}
+.sw[aria-checked="true"] .st{color:var(--ink)}
+.lofi .tg{background:var(--off)}.lofi .sw[aria-checked="true"] .tg{background:#3B3B3B}
+.field{display:block;margin-top:14px}
+.field span{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+.inp{width:100%;min-height:50px;border:1.5px solid var(--edge);border-radius:12px;padding:10px 14px;font:inherit;font-size:16px;background:var(--surface);color:var(--ink)}
+.inp:focus{border-color:var(--pri)}
+.inp[aria-invalid="true"]{border-color:var(--err);border-width:2px}
+.err{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--err-bg);color:var(--err);font-size:14.5px;font-weight:600}
+.srow{display:flex;gap:8px;margin-top:8px}
+.srow .inp{flex:1}
+.sbox{position:relative;flex:1;display:flex}.sbox .ic{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}.sbox .inp{padding-inline-start:44px}
+.tabs{position:sticky;bottom:0;z-index:5;display:flex;border-top:1px solid var(--line);background:var(--surface);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));border-radius:0 0 28px 28px}
+@media (max-width:480px){.tabs{border-radius:0}}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:600;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;position:relative;border-radius:12px}
+.tabs button[aria-current="page"]{color:var(--pri-ink)}
+.tabs button[aria-current="page"] svg{background:var(--pri-soft);border-radius:999px;padding:3px 16px;box-sizing:content-box}
+.lofi .tabs svg{display:none}
+.lofi .tabs button[aria-current="page"]{color:#111;text-decoration:underline;text-underline-offset:4px}
+.badge{position:absolute;top:6px;inset-inline-end:calc(50% - 22px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#B42318;color:#FFFFFF;font-size:11px;line-height:18px;font-style:normal}
+.lofi .badge{background:#111}
+.lhero{background:var(--hd);color:var(--hd-ink);border-radius:22px;padding:20px 18px;margin:2px 0 6px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .mark{width:58px;height:58px;border-radius:18px;background:var(--hd-ink);color:var(--hd)}
+.logo b{font-size:30px;line-height:1.1;display:block}
+.logo small{font-size:15px;color:var(--hd-sub);font-weight:600}
+.lhero p{color:var(--hd-sub);margin-top:12px}
+.okc{width:84px;height:84px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:26px auto 16px}
+.lofi .okc{background:#E0E0E0;color:#111}
+.c{text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin-top:8px}
+.cal .wd{font-size:12px;color:var(--muted);font-weight:600;padding:4px 0}
+.cal button{min-height:46px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer;position:relative;padding:4px 0 12px}
+.cal button.today{box-shadow:inset 0 0 0 2px var(--pri)}
+.cal button[aria-pressed="true"]{background:var(--pri);color:var(--on-pri);font-weight:700}
+.cal .dots{position:absolute;bottom:5px;left:0;right:0;display:flex;justify-content:center;gap:3px}
+.cal .dots i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.cal .dots i.k-exam{background:var(--exam)}.cal .dots i.k-quiz{background:var(--quiz)}.cal .dots i.k-due{background:var(--due)}
+.cal button[aria-pressed="true"] .dots i{background:var(--on-pri)}
+.lofi .cal .dots i{background:#111!important}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.mh b{font-size:18px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{border:1px solid var(--line);border-radius:var(--r);padding:12px;background:var(--soft)}
+.tile strong{display:block;font-size:24px}
+.tile span{font-size:13.5px;color:var(--muted);font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(388px,calc(100vw - 32px));z-index:30;background:var(--ink);color:var(--surface);border-radius:14px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast p{flex:1;font-size:15px;font-weight:500}
+.toast button{min-height:44px;padding:6px 14px;border-radius:10px;border:0;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(6,11,19,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:min(420px,100vw);background:var(--surface);color:var(--ink);border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+.sheet h2{margin-top:0}
+input[type=range]{width:100%;height:44px;accent-color:var(--pri)}
+.note{font-size:13.5px;color:var(--muted);margin-top:10px}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--pri);margin:60px auto 18px}
+@media (prefers-reduced-motion:no-preference){.spin{animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}}
+.tag{font-size:12px;font-weight:700;color:var(--muted)}
+.prog{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.linkbtn{border:0;background:none;color:var(--pri);font:inherit;font-weight:700;cursor:pointer;padding:10px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+/* first-time setup: major, year, semester */
+.step{display:flex;align-items:center;gap:8px}
+.step .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pri);color:var(--on-pri);font-size:14px;font-weight:700;flex:none}
+.opt{margin-top:8px;min-height:52px}
+.opt .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--edge);flex:none;display:grid;place-items:center}
+.opt[aria-checked="true"]{border-color:var(--pri);background:var(--pri-soft);box-shadow:inset 0 0 0 1px var(--pri)}
+.opt[aria-checked="true"] .rd{border-color:var(--pri)}
+.opt[aria-checked="true"] .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.cl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pick{display:flex;align-items:center;gap:10px;margin-top:8px;border:1px solid var(--pri);background:var(--pri-soft);border-radius:var(--r);padding-block:6px;padding-inline:15px 6px}
+.pick .bd{flex:1;min-width:0}.pick b{display:block;font-size:16px}.pick small{display:block;color:var(--muted);font-size:13px}
+.yrs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.yrs button{min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--edge);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.yrs button[aria-pressed="true"]{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
+.crs{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);width:100%;border-inline:0;border-top:0;background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer;min-height:48px}
+.crs .bd{flex:1;min-width:0}.crs small{display:block;color:var(--muted);font-size:13.5px}
+.co{position:absolute;z-index:60;width:28px;height:28px;border-radius:50%;background:#111;color:#fff;font:700 14px/28px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff;pointer-events:none}
+.co::before{content:"";position:absolute;top:13px;height:2px;width:14px;background:#111}
+.co.r::before{right:100%}.co.l::before{left:100%}
+.chk{display:flex;gap:10px;align-items:center;min-height:48px;border-bottom:1px solid var(--line);font-size:15.5px}
+.chk input{width:22px;height:22px;accent-color:var(--pri)}
+.demo{font-size:12.5px;color:var(--muted);text-align:center;margin-top:16px}
+/* Feedback section (new) — uses the existing colour variables only */
+.stars{display:flex;gap:6px;margin-top:6px}
+.stars button{width:52px;height:52px;border:1.5px solid var(--edge);border-radius:12px;background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
+.stars button[aria-checked="true"],.stars button.on{color:var(--due);border-color:var(--due)}
+.stars svg{width:28px;height:28px}
+.srate{display:inline-flex;gap:1px;color:var(--due);vertical-align:-3px}.srate svg{width:15px;height:15px}
+textarea.inp{min-height:110px;resize:vertical;line-height:1.5}
+.fbmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fbtxt{margin-top:8px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+/* M3: AI layer 1 (adaptive order) */
+.ailine{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:8px;font-size:14px;color:var(--muted)}
+.aitag{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--pri-ink);background:var(--pri-soft);border-radius:999px;padding:2px 10px}
+.rsn{display:block;font-size:13px;font-weight:600;color:var(--pri-ink);margin-top:2px}
+.hero .rsn{color:inherit;opacity:.95}
+.why{border:1px solid var(--edge);border-radius:var(--r);padding:12px 14px;margin-top:10px;background:var(--soft);font-size:14.5px}
+.why ol{margin:6px 0 0;padding-inline-start:20px}.why li{margin:3px 0}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}
+.hrow h2{margin:0}
+.hrow .seg{margin:0}.hrow .seg button{min-height:44px;padding:6px 12px}
+/* M3: AI layer 2 (ask by voice or by typing) */
+.va{margin-top:18px;border:1.5px solid var(--edge);border-radius:var(--r);padding:14px;background:var(--soft)}
+.va h2{margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.bub{border-radius:16px;padding:10px 13px;margin-top:10px;font-size:15.5px;line-height:1.5}
+.bub.you{background:var(--surface);border:1px solid var(--line);margin-inline-start:30px}
+.bub.bot{background:var(--pri-soft);color:var(--ink);margin-inline-end:30px}
+.bub .who{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.bub.bot .who{color:var(--pri-ink)}
+.und{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pulse{width:12px;height:12px;border-radius:50%;background:var(--err);display:inline-block;flex:none}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pl 1s ease-in-out infinite}@keyframes pl{50%{opacity:.25;transform:scale(.8)}}}
+.btn.mic[aria-pressed="true"]{background:var(--err);border-color:var(--err);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.two .btn{min-height:48px}
+</style>
+
+<div class="wrap" id="wrap"><div class="app" id="app"></div></div>
+<div id="toastbox"></div><div id="sheetbox"></div>
+<div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
+<script>
+"use strict";
+const LOFI = false;
+const CATALOG_TXT = `#COLLEGE cccs|College of Computer and Cyber Sciences|كلية الحاسب والعلوم السيبرانية
+#COLLEGE eng|College of Engineering|كلية الهندسة
+#COLLEGE cbt|College of Business and Tourism|كلية الأعمال والسياحة
+@PROGRAM ai|cccs|Bachelor of Artificial Intelligence|بكالوريوس الذكاء الاصطناعي|132|https://upm.edu.sa/node/32
+1|1|MATH 101|Calculus I|4
+1|1|GIAS 101|Islamic Culture|3
+1|1|CS 111|Introduction to Computing and Programming|4
+1|1|ENGL 101|First Year Composition|3
+1|1|PHYS 111|Introduction to Physics|3
+1|2|MATH 102|Calculus II|4
+1|2|GIAS 102|Arabic Language Skills|3
+1|2|CS 112|Object Oriented Programming|4
+1|2|ENGL 102|Introduction to Report Writing|3
+1|2|SE 262|Software Engineering|3
+2|1|MATH 201|Differential Equations|3
+2|1|CS 221|Operating Systems|4
+2|1|CS 201|Introduction to Discrete Systems|3
+2|1|CS 211|Data Structures and Algorithms|4
+2|1|AI 381|Artificial Intelligence I|3
+2|2|STAT 232|Probability and Statistics|3
+2|2|MATH 204|Linear Algebra|3
+2|2|AI 372|Ethics and Professionalism|2
+2|2|ENGL 201|Technical Writing|3
+2|2|CS 232|Computer Networks|4
+2|2|AI 382|Artificial Intelligence II|3
+3|1|MATH 303|Numerical Methods|3
+3|1|AI 418|Human Computer Interaction|3
+3|1|AI 305|Introduction to Machine Learning|4
+3|1|CS 351|Fundamentals of Database Systems|4
+3|1|AI 361|Image Processing|4
+3|2|AI 385|Introduction to Computer Vision|4
+3|2|AI 407|Introduction to Robotics|4
+3|2|AI 417|Introduction to Deep Learning|4
+3|2|AI 312|Natural Language Processing|3
+3|2|AI 306|Data Mining|3
+3|3|AI 394|Summer Practical Training|1
+4|1|AI 491|Capstone Project I|3
+4|1|FC 313|Cyber Security|3
+4|1|GSOS xxx|Social Sciences Elective|3
+4|1|GHAL xxx|Humanities, Arts, and Languages Elective|3
+4|1|AI 438|Selected Topics in Data Science|2
+4|2|AI 492|Capstone Project II|3
+4|2|AI xxx|Professional Elective I|3
+4|2|C3S xxx|College Elective III|3
+4|2|AI xxx|Professional Elective II|3
+@PROGRAM se|cccs|Bachelor of Science in Software Engineering|بكالوريوس هندسة البرمجيات|132|https://upm.edu.sa/node/33
+1|1|PHYS 101|General Physics I|4
+1|1|MATH 101|Calculus I|4
+1|1|ENGL 101|First Year Composition|3
+1|1|CS 111|Introduction to Computing and Programming|4
+1|1|GIAS 101|Islamic Culture|3
+1|2|MATH 102|Calculus II|4
+1|2|PHYS 102|General Physics II|4
+1|2|CS 112|Object Oriented Programming|4
+1|2|ENGL 102|Introduction to Report Writing|3
+1|2|GIAS 102|Arabic Language Skills|3
+2|1|CS 351|Fundamentals of Database Systems|4
+2|1|CS 201|Introduction to Discrete Systems|3
+2|1|CS 211|Data Structures and Algorithms|4
+2|1|MATH 202|Calculus III|3
+2|1|ENGL 201|Technical Writing|3
+2|2|STAT 232|Probability and Statistics|3
+2|2|MATH 201|Differential Equations|3
+2|2|CS 224|Computer Architecture and Organization|3
+2|2|SE 262|Software Engineering|3
+2|2|GHAL xxx|Humanities, Arts and Languages|3
+3|1|MATH 204|Linear Algebra|3
+3|1|CS 221|Fundamentals of Operating Systems|4
+3|1|SE 464|Software Project Management|3
+3|1|SE 311|Software Requirements Engineering|3
+3|1|SE 323|Software Process and Modeling|4
+3|2|SE 342|Software Architecture and Design|3
+3|2|CS 232|Computer Networks|4
+3|2|SE 463|Software Testing and Validation|3
+3|2|SE 324|Software Construction|3
+3|2|SE 372|Ethics and Professionalism|3
+3|3|SE 394|Practical Training|1
+4|1|SE 491|Capstone Project I|3
+4|1|SE 431|Software Maintenance and Evolution|3
+4|1|GSOS xxx|Social Sciences|3
+4|1|SE xxx|Professional Elective I|3
+4|1|SE xxx|Professional Elective II|3
+4|2|SE 492|Capstone Project II|3
+4|2|GIAS xxx|Islamic Studies|3
+4|2|SE 472|Software Security|3
+4|2|SE xxx|Professional Elective III|3
+4|2|SE xxx|Professional Elective IV|3
+@PROGRAM csfc|cccs|Bachelor of Science in Cybersecurity and Forensic Computing|بكالوريوس الأمن السيبراني والحوسبة الجنائية|132|https://upm.edu.sa/node/31
+1|1|MATH 101|Calculus I|4
+1|1|ENGL 101|First Year Composition|3
+1|1|GIAS 101|Islamic Culture|3
+1|1|GHAL xxx|Humanities, Arts, and Languages Elective|3
+1|1|CS 111|Introduction to Computing and Programming|4
+1|2|MATH 102|Calculus II|4
+1|2|ENGL 102|Introduction to Report Writing|3
+1|2|CS 232|Computer Networks|4
+1|2|CS 112|Object Oriented Programming|4
+1|2|FC 112|Introduction To Cyber Security|3
+2|1|ENGL 201|Technical Writing|3
+2|1|CS 201|Introduction to Discrete Systems|3
+2|1|CS 221|Fundamentals of Operating Systems|4
+2|1|CS 211|Data Structures and Algorithms|4
+2|1|FC 281|Offensive Security and Ethical Hacking|3
+2|2|STAT 232|Probability and Statistics|3
+2|2|SE 262|Software Engineering|3
+2|2|CS 224|Computer Architecture and Organization|4
+2|2|FC 254|Operating System Hardening|3
+2|2|FC 382|Defense Mechanisms|3
+3|1|CS 317|Web Application Development|3
+3|1|CS 351|Fundamentals of Database Systems|4
+3|1|FC 331|Software Security|3
+3|1|AI 381|Artificial Intelligence I|3
+3|1|FC 383|Advanced Secure Network Design|3
+3|1|FC 315|Ethics and Professionalism in Cyber Security|3
+3|2|GIAS 102|Arabic Language Skills|3
+3|2|FC 302|Introduction To Digital Forensics|4
+3|2|FC 312|Web Application Security|4
+3|2|FC 362|Cyber Security Risk Management|3
+3|2|FC 382|Advanced Cryptography|3
+4|1|FC 491|Capstone Project I|3
+4|1|FC 403|Advanced Digital Forensics|4
+4|1|FC 407|Security and Privacy Standards Policies|3
+4|1|FC xxx|Professional Elective I|3
+4|1|FC xxx|Professional Elective II|3
+4|2|FC 492|Capstone Project II|3
+4|2|GSOS xxx|Social Sciences Elective|3
+4|2|C3S xxx|College Elective I|3
+4|2|C3S xxx|College Elective II|3
+@PROGRAM ee|eng|Bachelor of Science in Electrical Engineering|بكالوريوس الهندسة الكهربائية|136|https://upm.edu.sa/node/27
+1|1|MATH 101|Calculus I|4
+1|1|PHYS 101|General Physics I|4
+1|1|CHEM 101|General Chemistry|4
+1|1|ENGL 101|First Year Composition|3
+1|1|EE 111|Introduction to Python|3
+1|2|MATH 102|Calculus II|4
+1|2|PHYS 102|General Physics II|4
+1|2|ENGL 102|Introduction to Report Writing|3
+1|2|CS 141|Introduction to Computing for Engineers|3
+1|2|ENGG 103|Introduction to Engineering Drawing|1
+1|2|GIAS 101|Islamic Culture|3
+2|1|MATH 201|Differential Equations|3
+2|1|GIAS 102|Arabic Language Skills|3
+2|1|EE 201|Electric Circuits I|3
+2|1|EE 203|Electric Circuits I Lab|1
+2|1|EE 231|Logic Circuits Design|3
+2|1|EE 233|Logic Circuits Design Lab|1
+2|1|ENGL 201|Technical Writing|3
+2|2|MATH 202|Calculus III|3
+2|2|MATH 204|Linear Algebra|3
+2|2|EE 202|Electric Circuits II|3
+2|2|EE 222|Electronic Circuits I|3
+2|2|EE 224|Electronic Circuits I Lab|1
+2|2|STAT 342|Statistical Methods for Engineers|3
+2|2|AI 283|Introduction To Artificial Intelligence|3
+2|3|EE 294|Summer Field Experience I (Optional)|1
+3|1|MATH 301|Advanced Mathematics for EE|3
+3|1|EE 313|Applied Electromagnetics|3
+3|1|EE 321|Electronic Circuits II|3
+3|1|EE 323|Electronic Circuits II Lab|1
+3|1|EE 351|Electric Machines|3
+3|1|EE 353|Electric Machines Lab|1
+3|1|EE 341|Signals and Systems|3
+3|2|EE 356|Introduction to Modern and Power Systems|3
+3|2|EE 358|Power Lab|1
+3|2|EE 326|Microprocessor and Microcontroller|3
+3|2|EE 364|Microprocessor and Microcontroller Lab|1
+3|2|ENGG 304|Engineering Economy|2
+3|2|GHAL xxx|Humanities, Arts and Languages Elective|3
+3|2|GDMC xxx|Diversity and Multiculturalism Elective|3
+3|3|EE 394|Summer Field Experience II|1
+4|1|EE 491|Capstone Project I|1
+4|1|XXXX xxx|Free Elective|3
+4|1|EE 461|Control System Analysis|3
+4|1|EE 463|Control Systems Lab|1
+4|1|EE 471|Communication Systems|2
+4|1|EE 473|Communication Systems Lab|1
+4|1|EE 4xx|Professional Elective I|3
+4|2|EE 492|Capstone Project II|3
+4|2|EE 4xx|Professional Elective II|3
+4|2|EE 4xx|Professional Elective III|3
+4|2|ENGG 401|Engineering Management|3
+4|2|GSOS xxx|Social Sciences Elective|3
+@PROGRAM ce|eng|Bachelor of Science in Civil Engineering|بكالوريوس الهندسة المدنية|137|https://upm.edu.sa/node/28
+1|1|MATH 101|Calculus I|4
+1|1|PHYS 101|General Physics I|4
+1|1|CHEM 101|General Chemistry|4
+1|1|ENGL 101|First Year Composition|3
+1|1|GHAL xxx|Humanities, Arts and Languages Elective|3
+1|2|MATH 102|Calculus II|4
+1|2|PHYS 102|General Physics II|4
+1|2|ENGL 102|Introduction to Report Writing|3
+1|2|CS 113|Introduction to Programming for Engineers|3
+1|2|ENGG 103|Introduction to Engineering Drawing|1
+1|2|GIAS 102|Arabic Language Skills|3
+2|1|MATH 201|Differential Equations|3
+2|1|CE 201|Statics|3
+2|1|CE 203|Computer Graphics|2
+2|1|STAT 342|Statistical Methods for Engineers|3
+2|1|ENGL 201|Technical Writing|3
+2|1|CE 372|Introduction to Engineering Design|1
+2|1|GIAS 101|Islamic Culture|3
+2|2|MATH 202|Calculus III|3
+2|2|CE 303|Fluid Mechanics|3
+2|2|CE 202|Dynamics|3
+2|2|CE 212|Mechanics of Materials|3
+2|2|CE 262|Surveying|2
+2|2|AI 283|Introduction to Artificial Intelligence|3
+2|3|CE 294|Summer Field Experience I (Optional)|1
+3|1|MATH 303|Numerical Methods|3
+3|1|GEO 144|Geology|3
+3|1|CE 301|Civil Engineering Materials|3
+3|1|CE 363|Transportation Systems|2
+3|1|CE 311|Structural Analysis|3
+3|1|CE 302|Civil Engineering Materials Laboratory|1
+3|1|CE 343|Hydraulics|3
+3|2|CE 312|Reinforced Concrete Design|3
+3|2|CE 332|Geotechnical Engineering|3
+3|2|CE 333|Geotechnical Engineering Lab|1
+3|2|CE 344|Hydrology|3
+3|2|CE 364|Highway Engineering|3
+3|2|ENGG 404|Engineering Economy|2
+3|2|CE 451|Environmental Engineering|3
+3|3|CE 394|Summer Field Experience II|1
+4|1|CE 413|Steel Design|3
+4|1|CE 411|Foundation Design|3
+4|1|CE 4xx|Professional Elective|3
+4|1|CE 4xx|Professional Elective|3
+4|1|CE 491|Capstone Project I|1
+4|2|CE 4xx|Professional Elective|3
+4|2|CE 472|Construction Management|3
+4|2|CE 492|Capstone Project II|3
+4|2|GSOS xxx|Social Sciences Elective|3
+4|2|XXXX xxx|Free Elective|3
+@PROGRAM arch|eng|Bachelor of Science in Architectural Engineering|بكالوريوس الهندسة المعمارية|134|https://upm.edu.sa/node/29
+1|1|MATH 101|Calculus I|4
+1|1|PHYS 101|General Physics I|4
+1|1|CHEM 101|General Chemistry|4
+1|1|ENGL 101|First Year Composition|3
+1|1|GEO 144|Geology|3
+1|2|MATH 102|Calculus II|4
+1|2|PHYS 102|General Physics II|4
+1|2|ENGL 102|Introduction to Report Writing|3
+1|2|ENGG 103|Introduction to Engineering Drawing|1
+1|2|CS 113|Introduction to Programming for Engineers (Python)|3
+1|2|GHAL xxx|Humanities, Arts and Languages Elective|3
+2|1|MATH 201|Differential Equations|3
+2|1|AE 211|Introduction to Architecture Design and Graphics|2
+2|1|AE 214|History and Theory of Architecture|2
+2|1|AE 215|Professional Practice and Ethics|3
+2|1|AE 222|Applications of CAD and BIM Systems|2
+2|1|STAT 342|Statistical Methods for Engineers|3
+2|1|ENGL 201|Technical Writing|3
+2|2|MATH 202|Calculus III|3
+2|2|AE 212|Architectural Design I|3
+2|2|AE 232|Building Construction, Materials and Technology I|2
+2|2|AI 283|Introduction to Artificial Intelligence|3
+2|2|ENGG 221|Statics and Strength of Materials|4
+2|2|GSOS xxx|Social Sciences Elective|3
+2|3|AE 294|Summer Field Experience I (Optional)|1
+3|1|AE 343|Mechanical Systems in Buildings|3
+3|1|AE 311|Architectural Design II|3
+3|1|AE 331|Building Construction Materials and Technology II|2
+3|1|CE 311|Structural Analysis|3
+3|1|AE 312|Construction Economy|2
+3|1|AE 313|Thermofluids|4
+3|2|AE 332|Building Construction Documents|2
+3|2|AE 411|Architectural Design III|3
+3|2|CE 312|Reinforced Concrete Design|3
+3|2|AE 342|Electrical Systems and Illumination in Building|3
+3|2|AE 344|HVAC Systems|3
+3|2|GIAS 101|Islamic Culture|3
+3|3|AE 394|Summer Field Experience II|1
+4|1|AE 412|Architectural Design IV|2
+4|1|AE 4xx|Professional Elective I|3
+4|1|AE 4xx|Professional Elective II|3
+4|1|XXXX xxx|Free Elective|3
+4|1|AE 491|Capstone Project I|1
+4|2|AE 422|Environmental Systems in Buildings|3
+4|2|AE 462|Project Management|3
+4|2|AE 492|Capstone Project II|3
+4|2|AE 4xx|Professional Elective III|3
+4|2|GIAS 102|Arabic Language Skills|3
+@PROGRAM id|eng|Bachelor of Interior Design|بكالوريوس التصميم الداخلي|0|https://upm.edu.sa/node/30
+@PROGRAM acct|cbt|Accounting Program (BSBAA)|برنامج المحاسبة|127|https://upm.edu.sa/node/68
+1|1|ECON 101|Introduction To Micro-Economy|3
+1|1|CS 115|Introduction To Computing For Business|3
+1|1|MATH 111|Applied Calculus I|3
+1|1|ENGL 101|First Year Composition|3
+1|1|GHAL xxx|Humanities, Arts and Languages Elective|3
+1|2|ECON 102|Introduction To Macro-Economy|3
+1|2|MGT 101|Introduction To Management|3
+1|2|MATH 112|Applied Calculus II|3
+1|2|ENGL 102|Introduction To Report Writing|3
+1|2|GDMC xxx|Diversity And Multiculturalism Elective|3
+2|1|ACCT 201|Introduction To Financial Accounting|3
+2|1|STAT 211|Statistics For Business I|3
+2|1|PHSC 113|Physical Science|4
+2|1|ENGL 201|Technical Writing|3
+2|1|GIAS 101|Islamic Culture|3
+2|1|MIS 201|Management Information Systems|3
+2|2|ACCT 202|Introduction To Managerial Accounting|3
+2|2|MGT 222|Organizational Behaviour|3
+2|2|MKT 201|Introduction To Marketing|3
+2|2|ENT 201|Introduction To Entrepreneurship|3
+2|2|GIAS 102|Arabic Language Skills|3
+3|1|ACCT 321|Intermediate Accounting|3
+3|1|MGT 331|Business Communication|3
+3|1|FIN 301|Financial Management|3
+3|1|STAT 311|Statistics For Business II|3
+3|1|GSOS xxx|Social Sciences Elective|3
+3|2|MGT 312|Operations Management|3
+3|2|ACCT 312|Financial Accounting and Reporting|3
+3|2|ACCT 322|Cost Accounting|3
+3|2|ECON 362|Economy Of Saudi Arabia|3
+3|2|MGT 311|Legal Environment Of Business|3
+3|3|FIN 394|Summer Field Experiences|3
+4|1|ACCT 431|Tax Accounting|3
+4|1|ACCT 441|Auditing|3
+4|1|BUS xxx|BUS Elective I|3
+4|1|BUS xxx|BUS Elective III|3
+4|1|XXXX xxx|Free Elective|3
+4|2|ACCT 422|Accounting Information Systems|3
+4|2|ACCT 452|International Accounting|3
+4|2|ACCT xxx|Professional Course I|3
+4|2|ACCT xxx|Professional Course II|3
+4|2|GIAS xxx|Islamic Studies Elective|3
+@PROGRAM fin|cbt|Finance Program (BSBAF)|برنامج المالية|127|https://upm.edu.sa/node/69
+1|1|ECON 101|Introduction To Micro-Economy|3
+1|1|CS 115|Introduction To Computing For Business|3
+1|1|MATH 111|Applied Calculus I|3
+1|1|ENGL 101|First Year Composition|3
+1|1|GHAL xxx|Humanities, Arts and Languages Elective|3
+1|2|ECON 102|Introduction To Macro-Economy|3
+1|2|MGT 101|Introduction To Management|3
+1|2|MATH 112|Applied Calculus II|3
+1|2|ENGL 102|Introduction To Report Writing|3
+1|2|GDMC xxx|Diversity And Multiculturalism Elective|3
+2|1|ACCT 201|Introduction To Financial Accounting|3
+2|1|STAT 211|Statistics For Business I|3
+2|1|PHSC 113|Physical Science|4
+2|1|ENGL 201|Technical Writing|3
+2|1|GIAS 101|Islamic Culture|3
+2|1|MIS 201|Management Information Systems|3
+2|2|ACCT 202|Introduction To Managerial Accounting|3
+2|2|MGT 222|Organizational Behaviour|3
+2|2|MKT 201|Introduction To Marketing|3
+2|2|ENT 201|Introduction To Entrepreneurship|3
+2|2|GIAS 102|Arabic Language Skills|3
+3|1|ACCT 321|Intermediate Accounting|3
+3|1|MGT 331|Business Communication|3
+3|1|FIN 301|Financial Management|3
+3|1|STAT 311|Statistics For Business II|3
+3|1|GSOS xxx|Social Sciences Elective|3
+3|2|MGT 312|Operations Management|3
+3|2|FIN 312|Corporate Finance|3
+3|2|FIN 322|Financial Market and Institutions|3
+3|2|ECON 362|Economy Of Saudi Arabia|3
+3|2|MGT 311|Legal Environment Of Business|3
+3|3|FIN 394|Summer Field Experiences|3
+4|1|FIN 431|Investment|3
+4|1|FIN 451|International Finance|3
+4|1|BUS xxx|BUS Elective I|3
+4|1|BUS xxx|BUS Elective III|3
+4|1|XXXX xxx|Free Elective|3
+4|2|FIN 432|Financial Modeling|3
+4|2|FIN 434|Portfolio Management|3
+4|2|FIN xxx|Professional Course I|3
+4|2|FIN xxx|Professional Course II|3
+4|2|GIAS xxx|Islamic Studies Elective|3
+@PROGRAM mkt|cbt|Bachelor of Marketing|بكالوريوس التسويق|127|https://upm.edu.sa/en/node/54
+1|1|ECON 101|Introduction To Micro-Economy|3
+1|1|CS 115|Introduction To Computing for Business|3
+1|1|MATH 111|Applied Calculus I|3
+1|1|ENGL 101|First Year Composition|3
+1|1|GHAL xxx|Humanities, Arts and Languages Elective|3
+1|2|ECON 102|Introduction To Macro-Economy|3
+1|2|MGT 101|Introduction To Management|3
+1|2|MATH 112|Applied Calculus II|3
+1|2|ENGL 102|Introduction to Report Writing|3
+1|2|GDMC xxx|Diversity and Multiculturalism Elective|3
+2|1|ACCT 201|Introduction To Financial Accounting|3
+2|1|STAT 211|Statistics For Business I|3
+2|1|PHYS 113|Physical Science|4
+2|1|ENGL 201|Technical Writing|3
+2|1|GIAS 101|Islamic Culture|3
+2|1|MIS 201|Management Information Systems|3
+2|2|ACCT 202|Introduction To Managerial Accounting|3
+2|2|MGT 222|Organizational Behaviour|3
+2|2|MKT 201|Introduction To Marketing|3
+2|2|ENT 201|Introduction to Entrepreneurship|3
+2|2|GIAS 102|Arabic Language Skills|3
+3|1|MKT 311|Consumer Behaviour|3
+3|1|MGT 331|Business Communication|3
+3|1|FIN 301|Financial Management|3
+3|1|STAT 311|Statistics for Business II|3
+3|1|GSOS xxx|Social Sciences Elective|3
+3|2|MGT 312|Operations Management|3
+3|2|MGT 332|Leadership|3
+3|2|MKT 332|Marketing Channels|3
+3|2|MKT 362|Marketing Strategy|3
+3|2|MGT 311|Legal Environment Of Business|3
+3|3|MKT 394|Summer Field Experience|3
+4|1|MKT 421|Marketing Communication|3
+4|1|MKT 453|International Marketing|3
+4|1|BUS xxx|BUS Elective I|3
+4|1|BUS xxx|BUS Elective II|3
+4|1|XXXX xxx|Free Elective|3
+4|2|MKT 432|Marketing Research|3
+4|2|MKT 451|Digital Marketing|3
+4|2|MKT xxx|Professional Elective I|3
+4|2|MKT xxx|Professional Elective II|3
+4|2|GIAS xxx|Islamic Studies Elective|3
+@PROGRAM ihm|cbt|International Hospitality Management|إدارة الضيافة الدولية|127|https://upm.edu.sa/node/53
+1|1|HOSP 101|Kitchen Production I|0
+1|1|HOSP 102|Kitchen Production II|0
+1|1|HOSP 103|Food and Beverage Services|0
+1|1|HOSP 105|Rooms Division|0
+1|1|HOSP 106|Stewarding|0
+1|1|HOSP 107|Hygiene, Safety and Nutrition|0
+1|1|HOSP 109|Introduction To Hospitality|0
+1|1|MGT 103|Introduction Business Protocol|0
+1|1|HOSP 110|Field Trip|0
+1|1|ENGL 103|Applied English I|0
+1|1|GHAL xxx|Foreign Language I (French)|0
+1|1|CS 117|Computer Application I|0
+1|1|GIAS 101|Islamic Education|0
+1|2|HOSP 192|Industry Internship|0
+2|1|HMGT 203|Food and Beverage Management|0
+2|1|HMGT 205|Room Division Management I|0
+2|1|MKT 203|Introduction To Marketing|0
+2|1|MGT 221|Human Resource Management|0
+2|1|HMGT 231|Event Management And Operations|0
+2|1|ACCT 203|Financial Accounting - Uniform System of Accounts|0
+2|1|HMGT 201|Accommodation Theory - PMS|0
+2|1|ENGL 203|Applied English II|0
+2|1|GHAL xxx|Foreign Language II (French)|0
+2|1|CS 217|Computer Application II|0
+2|2|HOSP 242|Hospitality Economics|0
+2|2|HMGT 216|Rooms And Division Management II|0
+2|2|HMGT 218|Facilities Management|0
+2|2|FIN 202|Financial Analysis|0
+2|2|ECON 204|Introduction To Microeconomics|0
+2|2|MKT 212|Hospitality Marketing and Sales|0
+2|2|HMGT 222|Ethics and Law|0
+2|2|ENGL 212|Academic Writing|0
+2|2|GHAL xxx|Foreign Language III (French)|0
+2|2|ENGL 214|Communication Skills|0
+2|2|STAT 212|Statistics|0
+3|1|FIN 311|Revenue Management|0
+3|1|ACCT 311|Managerial Accounting|0
+3|1|HOSP 311|Luxury Brand Management in Hospitality|0
+3|1|HOSP 313|Service Operation Management|0
+3|1|MGT 327|Project Management|0
+3|1|MGT 323|Talent Management System|0
+3|1|MGT 325|Career Management I|0
+3|1|ENT 373|Developing Entrepreneurial Projects|0
+3|1|HMGT 371|Event Management|0
+3|1|HMGT 372|Managing the Travel Business|0
+3|1|BUS 310|Research Methods|0
+3|2|HOSP 394|Industry Internship II|0
+3|2|ACCT 394|Summer Field Experience|0
+4|1|MGT 421|Corporate Strategy|0
+4|1|FIN 312|Corporate Finance|0
+4|1|MKT 462|Service Marketing Strategy|0
+4|1|MGT 425|Crisis And Security Management|0
+4|1|HOSP 411|Resort And Destination Management|0
+4|1|GIAS 102|Arabic Language|0
+4|1|HMGT 471|Trends in Hospitality Management|0
+4|1|HMGT 472|Design and Financing New Touristic Products|0
+4|1|HMGT 485|Advanced International Travel Management|0
+4|1|HMGT 474|Trends and Innovation in Hospitality Franchising|0
+4|2|HMGT 422|Innovation Management|0
+4|2|ENT 201|Introduction to Entrepreneurship|0
+4|2|HMGT 428|Sustainable Development of Hospitality and Tourism Offers|0
+4|2|HMGT 432|Cross Cultural Management|0
+4|2|HMGT 492|Hospitality and Tourism Student Business Projects|0
+@PROGRAM ba|cbt|Business Analytics Program (BSBA)|برنامج تحليلات الأعمال|120|https://upm.edu.sa/node/71
+@PROGRAM dme|cbt|Digital Marketing and E-Commerce Program|برنامج التسويق الرقمي والتجارة الإلكترونية|120|https://upm.edu.sa/node/72
+@PROGRAM mgt|cbt|Management Program|برنامج الإدارة|0|https://upm.edu.sa/en/college-of-business-and-tourism
+`;
+/* ---------- catalog ---------- */
+const COL = [], PROG = [], CRS = {};
+(function parse(){
+  let p = null;
+  CATALOG_TXT.split("\n").forEach(l => {
+    l = l.trim(); if (!l) return;
+    if (l.startsWith("#COLLEGE ")) { const a = l.slice(9).split("|"); COL.push({id:a[0], n:[a[1], a[2]]}); return; }
+    if (l.startsWith("@PROGRAM ")) { const a = l.slice(9).split("|"); p = {id:a[0], col:a[1], n:[a[2], a[3]], cr:+a[4], src:a[5], plan:[]}; PROG.push(p); return; }
+    const a = l.split("|"); if (a.length < 5 || !p) return;
+    const c = {y:+a[0], s:+a[1], code:a[2], title:a[3], cr:+a[4]};
+    p.plan.push(c);
+    if (!/x/i.test(c.code.split(" ")[1] || "")) { if (!CRS[c.code]) CRS[c.code] = {code:c.code, title:c.title, cr:c.cr, progs:[]}; if (!CRS[c.code].progs.includes(p.id)) CRS[c.code].progs.push(p.id); if (!CRS[c.code].cr && c.cr) CRS[c.code].cr = c.cr; }
+  });
+})();
+const AR_T = {"MATH 101":"التفاضل والتكامل ١","GIAS 101":"الثقافة الإسلامية","CS 111":"مقدمة في الحوسبة والبرمجة","ENGL 101":"كتابة السنة الأولى","PHYS 111":"مقدمة في الفيزياء","MATH 102":"التفاضل والتكامل ٢","GIAS 102":"مهارات اللغة العربية","CS 112":"البرمجة كائنية التوجه","ENGL 102":"مقدمة في كتابة التقارير","SE 262":"هندسة البرمجيات","MATH 201":"المعادلات التفاضلية","CS 221":"نظم التشغيل","CS 201":"مقدمة في النظم المتقطعة","CS 211":"هياكل البيانات والخوارزميات","AI 381":"الذكاء الاصطناعي ١","STAT 232":"الاحتمالات والإحصاء","MATH 204":"الجبر الخطي","AI 372":"الأخلاقيات والمهنية","ENGL 201":"الكتابة التقنية","CS 232":"شبكات الحاسب","AI 382":"الذكاء الاصطناعي ٢","MATH 303":"الطرق العددية","AI 418":"التفاعل بين الإنسان والحاسب","AI 305":"مقدمة في تعلم الآلة","CS 351":"أساسيات قواعد البيانات","AI 361":"معالجة الصور","AI 385":"مقدمة في رؤية الحاسب","AI 407":"مقدمة في الروبوتات","AI 417":"مقدمة في التعلم العميق","AI 312":"معالجة اللغات الطبيعية","AI 306":"التنقيب في البيانات","AI 394":"التدريب العملي الصيفي","AI 491":"مشروع التخرج ١","FC 313":"الأمن السيبراني","AI 438":"موضوعات مختارة في علم البيانات","AI 492":"مشروع التخرج ٢"};
+/* ---------- time ---------- */
+function nowD(){ return window.__NOW ? new Date(window.__NOW) : new Date(); }
+const T0 = nowD();
+const TODAY = new Date(T0.getFullYear(), T0.getMonth(), T0.getDate());
+function day(n, h, m, wk){ const d = new Date(TODAY); d.setDate(d.getDate() + n); if (wk !== false) while (d.getDay() === 5 || d.getDay() === 6) d.setDate(d.getDate() + 1); d.setHours(h, m, 0, 0); return d; }
+function hoursAgo(h){ return new Date(T0.getTime() - h * 3600e3); }
+/* ---------- demo exam data (sample content, entered by instructors in the real system) ---------- */
+const CH = {
+ "MATH 101":[["Functions and Models","الدوال والنماذج"],["Limits and Derivatives","النهايات والمشتقات"],["Differentiation Rules","قواعد الاشتقاق"],["Applications of Differentiation","تطبيقات الاشتقاق"],["Integrals","التكاملات"]],
+ "PHYS 111":[["Physics and Measurement","الفيزياء والقياس"],["Motion in One Dimension","الحركة في بعد واحد"],["Vectors","المتجهات"],["Motion in Two Dimensions","الحركة في بعدين"],["Newton's Laws","قوانين نيوتن"]],
+ "CS 111":[["Variables and Types","المتغيرات والأنواع"],["Conditions","الشروط"],["Loops","الحلقات"],["Functions","الدوال"],["Lists","القوائم"]],
+ "GIAS 101":[["Unit 1","الوحدة ١"],["Unit 2","الوحدة ٢"],["Unit 3","الوحدة ٣"],["Unit 4","الوحدة ٤"]]
+};
+const CHW = {"CS 111":["Lab","المختبر"]};
+let E = [
+ {id:"e1", c:"MATH 101", k:"exam", n:["Midterm exam","الاختبار الفصلي"], d:day(9,10,0), ch:[2,3,4], dur:90, upd:hoursAgo(2), was:{d:day(6,10,0), ch:[2,3]}},
+ {id:"e2", c:"PHYS 111", k:"quiz", n:["Quiz 1","الاختبار القصير ١"], d:day(2,9,0), ch:[1,2], dur:30, upd:hoursAgo(120)},
+ {id:"e3", c:"ENGL 101", k:"due",  n:["Essay draft due","تسليم مسودة المقال"], d:day(3,23,59), ch:[], upd:hoursAgo(190)},
+ {id:"e4", c:"CS 111",   k:"due",  n:["Programming assignment 2 due","تسليم الواجب البرمجي ٢"], d:day(5,23,59), ch:[], upd:hoursAgo(150)},
+ {id:"e5", c:"CS 111",   k:"exam", n:["Midterm lab exam","اختبار المختبر الفصلي"], d:day(12,13,0), ch:[1,2,3,4], dur:60, upd:hoursAgo(72)},
+ {id:"e6", c:"GIAS 101", k:"exam", n:["Midterm exam","الاختبار الفصلي"], d:day(14,11,0), ch:[1,2,3], dur:60, upd:hoursAgo(140)},
+ {id:"e7", c:"MATH 101", k:"quiz", n:["Quiz 2","الاختبار القصير ٢"], d:day(19,10,0), ch:[5], dur:30, upd:hoursAgo(96)}
+];
+/* ---------- state ---------- */
+const S = {lang:"ar", role:null, view:"login", hist:[], theme:"light", bright:100, big:false, voice:false, hijri:false, callouts:false,
+ loginRole:"student", ids:{student:"4410001", instructor:"1002", it:"9001"}, pw:"demo1234", loginErr:null,
+ prog:"ai", year:1, sem:1, my:["MATH 101","GIAS 101","CS 111","ENGL 101","PHYS 111"], setup:false, sdraft:null, setupErr:null,
+ q:"", course:null, exam:null, browse:{col:null, prog:null, yr:1}, rem:{}, alerts:[], seen:{}, notif:{exam:true, due:true, chg:true},
+ tg:"https://t.me/UPM46", calSel:null, calM:null, edit:null, editErr:null, imp:0, pick:{}, savedInfo:null, published:null,
+ accounts:[{id:"4410001", role:"student", n:["Student (demo)","طالب (تجريبي)"]},{id:"1002", role:"instructor", n:["MATH 101 instructor (demo)","أستاذ MATH 101 (تجريبي)"]},{id:"9001", role:"it", n:["IT Services (demo)","تقنية المعلومات (تجريبي)"]}],
+ addErr:null, tgErr:null, nav:false, toast:null,
+ sort:"foryou", opens:{}, why:false, va:null, vq:""};
+E.forEach(e => S.rem[e.id] = {d1:true, h2:true, m10:false});
+S.alerts.push({id:"a1", exam:"e1", at:hoursAgo(2), fr:{d:day(6,10,0), ch:[2,3]}, to:{d:day(9,10,0), ch:[2,3,4]}});
+const PREF = ["lang","theme","bright","big","voice","hijri","sort"];
+S.fb = []; S.fbd = null; S.fbErr = false; S.fbSent = null; S.fbf = "all";
+try { const f = JSON.parse(localStorage.getItem("mycal-feedback-v1") || "[]"); if (Array.isArray(f)) S.fb = f; } catch (e) {}
+function saveFb(){ try { localStorage.setItem("mycal-feedback-v1", JSON.stringify(S.fb)); } catch (e) {} }
+try { const p = JSON.parse(localStorage.getItem("mycal-prefs-v2") || "{}"); PREF.forEach(k => { if (k in p) S[k] = p[k]; }); } catch (e) {}
+function savePrefs(){ try { const o = {}; PREF.forEach(k => o[k] = S[k]); localStorage.setItem("mycal-prefs-v2", JSON.stringify(o)); } catch (e) {} }
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const t = (en, ar) => S.lang === "ar" ? ar : en;
+const L = a => a[S.lang === "ar" ? 1 : 0];
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function N(x){ return S.lang === "ar" ? String(x).replace(/\d/g, c => "٠١٢٣٤٥٦٧٨٩"[c]) : String(x); }
+function cd(c){ return `<bdi dir="ltr" lang="en" class="code">${esc(c)}</bdi>`; }
+function ctitle(c){ const r = CRS[c]; if (S.lang === "ar" && AR_T[c]) return esc(AR_T[c]); return r ? `<span lang="en">${esc(r.title)}</span>` : ""; }
+function ctitleTxt(c){ const r = CRS[c]; if (S.lang === "ar" && AR_T[c]) return AR_T[c]; return r ? r.title : c; }
+function loc(){ if (S.lang === "ar") return S.hijri ? "ar-SA-u-ca-islamic-umalqura-nu-arab" : "ar-SA-u-ca-gregory-nu-arab"; return S.hijri ? "en-GB-u-ca-islamic-umalqura" : "en-GB"; }
+function fD(d, long){ return new Intl.DateTimeFormat(loc(), long ? {weekday:"long", day:"numeric", month:"long"} : {weekday:"short", day:"numeric", month:"short"}).format(d); }
+function fT(d){ return new Intl.DateTimeFormat(S.lang === "ar" ? "ar-SA-u-nu-arab" : "en-US", {hour:"numeric", minute:"2-digit"}).format(d); }
+function fDT(d, long){ return fD(d, long) + t(", ", "، ") + fT(d); }
+function ago(d){ const s = (nowD() - d) / 1000, rtf = new Intl.RelativeTimeFormat(S.lang === "ar" ? "ar-SA-u-nu-arab" : "en", {numeric:"auto"}); if (s < 60) return t("just now","الآن"); if (s < 3600) return rtf.format(-Math.round(s / 60), "minute"); if (s < 86400) return rtf.format(-Math.round(s / 3600), "hour"); return rtf.format(-Math.round(s / 86400), "day"); }
+function inDays(d){ const a = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const n = Math.round((a - TODAY) / 864e5); if (n === 0) return t("Today","اليوم"); if (n === 1) return t("Tomorrow","غدًا"); return new Intl.RelativeTimeFormat(S.lang === "ar" ? "ar-SA-u-nu-arab" : "en", {numeric:"auto"}).format(n, "day"); }
+function kind(k){ return {exam:["Exam","اختبار"], quiz:["Quiz","اختبار قصير"], due:["Due","تسليم"]}[k]; }
+function chName(c, i){ const w = CHW[c] || ["Chapter","الفصل"]; const nm = (CH[c] || [])[i - 1]; return `${L(w)} ${N(i)}` + (nm ? ` — ${esc(L(nm))}` : ""); }
+function chShort(c, arr){ if (!arr.length) return ""; const one = arr.length === 1; const lab = CHW[c] ? (one ? L(["Lab","المختبر"]) : L(["Labs","المختبرات"])) : (one ? L(["Chapter","الفصل"]) : L(["Chapters","الفصول"])); return lab + " " + N(arr.join(S.lang === "ar" ? "، " : ", ")); }
+function pl(n, en1, enN, ar){ return N(n) + " " + (S.lang === "ar" ? ar : (n === 1 ? en1 : enN)); }
+function pendingAlert(eid){ return S.alerts.find(a => a.exam === eid && !S.seen[a.id]); }
+function myAlerts(){ return S.alerts.filter(a => { const e = ex(a.exam); return e && S.my.includes(e.c); }); }
+function semName(s){ return [t("First semester","الفصل الأول"), t("Second semester","الفصل الثاني"), t("Summer","الفصل الصيفي")][s - 1] || ""; }
+function semCourses(p, y, s){ return p.plan.filter(c => c.y === y && c.s === s && CRS[c.code]).map(c => c.code); }
+/* sample dates for courses that have none yet, so any major and semester shows a working Home (prototype data) */
+function ensureSample(){ const has = new Set(E.map(e => e.c)); let k = 0;
+ S.my.forEach(c => { if (has.has(c)) return; const i = k++, id = "g_" + c.replace(/\W/g, "");
+  const items = [{id:id + "_m", c, k:"exam", n:["Midterm exam","الاختبار الفصلي"], d:day(5 + (i * 3) % 15, 10, 0), ch:[1,2,3], dur:90, upd:hoursAgo(30 + i * 11), gen:true},
+   {id:id + "_q", c, k:"quiz", n:["Quiz 1","الاختبار القصير ١"], d:day(2 + (i * 4) % 11, 9, 0), ch:[1], dur:30, upd:hoursAgo(60 + i * 7), gen:true}];
+  if (i % 2 === 0) items.push({id:id + "_d", c, k:"due", n:["Assignment 1 due","تسليم الواجب ١"], d:day(3 + (i * 5) % 12, 23, 59), ch:[], upd:hoursAgo(100 + i * 5), gen:true});
+  items.forEach(e => { E.push(e); S.rem[e.id] = {d1:true, h2:true, m10:false}; }); });
+ if (S.my.length && !myAlerts().length) { const e = E.find(x => x.gen && x.k === "exam" && S.my.includes(x.c));
+  if (e) { let w = day(Math.round((e.d - TODAY) / 864e5) - 3, 10, 0); if (w >= e.d || w <= TODAY) w = day(1, 10, 0); const fr = {d:w, ch:[1,2]}; e.ch = [1,2,3]; e.upd = hoursAgo(2); e.was = fr; S.alerts.push({id:"a_" + e.id, exam:e.id, at:hoursAgo(2), fr, to:{d:e.d, ch:[1,2,3]}}); } } }
+function ex(id){ return E.find(e => e.id === id); }
+function mine(){ return E.filter(e => S.my.includes(e.c)).sort((a, b) => a.d - b.d); }
+function upcoming(){ return mine().filter(e => e.d >= TODAY); }
+function progOf(id){ return PROG.find(p => p.id === id); }
+function colOf(id){ return COL.find(c => c.id === id); }
+const IC = {
+ back:"M15 18l-6-6 6-6", sun:"M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4",
+ spk:"M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7M19.2 5.8a9 9 0 010 12.4", home:"M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5",
+ book:"M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5", cal:"M3 5h18v16H3zM8 3v4M16 3v4M3 10h18", bell:"M6 17v-6a6 6 0 0112 0v6l2 2H4zM10 21h4",
+ more:"M4 6h16M4 12h16M4 18h16", search:"M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5", mic:"M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM5 11a7 7 0 0014 0M12 18v3",
+ check:"M5 12.5l4.5 4.5L19 7.5", chev:"M9 6l6 6-6 6", plane:"M21 4L3 11l6 2 2 6 3-5 5 4z", dl:"M12 4v11M7 10l5 5 5-5M5 20h14",
+ undo:"M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3", alert:"M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z",
+ edit:"M4 20h4L19 9l-4-4L4 16zM14 6l4 4", up:"M12 20V8M7 13l5-5 5 5M5 4h14", users:"M16 19v-1a4 4 0 00-4-4H6a4 4 0 00-4 4v1M9 10a3 3 0 100-6 3 3 0 000 6M22 19v-1a4 4 0 00-3-3.9M16 4.1a3 3 0 010 5.8",
+ grid:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", play:"M7 4l13 8-13 8z", out:"M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10", plus:"M12 5v14M5 12h14",
+ phone:"M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zM11 18h2",
+ spark:"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z", stop:"M7 7h10v10H7z", x:"M6 6l12 12M18 6L6 18", reset:"M4 4v6h6M20 12a8 8 0 10-2.3 5.7", star:"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z", msg:"M4 5h16v11H9l-5 4z"
+};
+function ic(n, sz, cls){ return `<svg class="ic ${cls || ""}" width="${sz || 22}" height="${sz || 22}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${IC[n]}"/></svg>`; }
+const MARK = `<svg class="ic" width="60%" height="60%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3zM8 3v4M16 3v4M3 10h18M8.5 15l2.5 2.5 4.5-4.5"/></svg>`;
+function co(n){ return ` data-co="${n}"`; }
+/* ---------- speech + announcements ---------- */
+function speak(txt){ if (!S.voice || !("speechSynthesis" in window)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = S.lang === "ar" ? "ar-SA" : "en-US"; const v = speechSynthesis.getVoices().find(v => (v.lang || "").toLowerCase().startsWith(S.lang)); if (v) u.voice = v; u.rate = 0.95; speechSynthesis.speak(u); } catch (e) {} }
+function listen(txt){ if (!("speechSynthesis" in window)) { act(t("This phone has no voice for reading aloud.","هذا الجوال لا يملك صوتًا للقراءة.")); return; } const v = S.voice; S.voice = true; speak(txt); S.voice = v; }
+function announce(msg){ const l = $("#live"); l.textContent = ""; setTimeout(() => { l.textContent = msg; }, 30); speak(msg); }
+function sayScreen(){ const m = $("main"); if (!m) return; const h = m.querySelector("h1"); const parts = [h ? h.innerText : ""]; m.querySelectorAll("[data-say]").forEach(e => parts.push(e.innerText.replace(/\s+/g, " "))); speak(parts.join(". ")); }
+function toggleVoice(){ S.voice = !S.voice; savePrefs(); draw(); if (S.voice) { speak(t("Voice guide on. I will read each screen aloud. ", "الدليل الصوتي يعمل. سأقرأ كل شاشة بصوت عالٍ. ")); setTimeout(sayScreen, 2600); } else { try { speechSynthesis.cancel(); } catch (e) {} announce(t("Voice guide off","الدليل الصوتي متوقف")); } }
+/* ---------- navigation, back, undo ---------- */
+let HS = false; try { history.replaceState({m:0}, ""); HS = true; } catch (e) {}
+function snap(){ return {view:S.view, course:S.course, exam:S.exam, browse:Object.assign({}, S.browse)}; }
+function go(v, o){ o = o || {}; closeSheet(true); if (S.view !== v || o.push) { S.hist.push(snap()); if (HS) { try { history.pushState({m:S.hist.length}, ""); } catch (e) { HS = false; } } } S.view = v; S.nav = true; draw(); }
+function back(fromPop){ const h = S.hist.pop(); if (!h) return; closeSheet(true); Object.assign(S, h); S.nav = true; draw(); if (!fromPop && HS) { S.ignorePop = true; try { history.back(); } catch (e) { S.ignorePop = false; } } }
+window.addEventListener("popstate", () => { if (S.ignorePop) { S.ignorePop = false; return; } if (S.hist.length) back(true); });
+function act(msg, undo, ms){ ms = ms || 9000; S.toast = {msg, undo}; clearTimeout(S.tt); S.tt = setTimeout(() => { S.toast = null; drawToast(); }, ms); drawToast(); announce(msg); }
+function doUndo(){ const u = S.toast && S.toast.undo; S.toast = null; clearTimeout(S.tt); drawToast(); if (u) { u(); draw(); announce(t("Undone. It is back as it was.","تم التراجع. رجع كما كان.")); } }
+function drawToast(){ const b = $("#toastbox"); if (!S.toast) { b.innerHTML = ""; return; } b.innerHTML = `<div class="toast" role="status"><p>${esc(S.toast.msg)}</p>${S.toast.undo ? `<button onclick="doUndo()">${ic("undo",18)} ${t("Undo","تراجع")}</button>` : ""}</div>`; }
+/* ---------- display sheet (brightness) ---------- */
+function applyDisplay(){ const r = document.documentElement; if (S.theme === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", S.theme); r.classList.toggle("big", !!S.big); r.classList.toggle("lofi", LOFI); const a = $("#app"); if (a) a.style.filter = S.bright < 100 ? `brightness(${S.bright / 100})` : ""; }
+function openSheet(){ S.sheet = true; drawSheet(); const f = $("#sheetbox input"); if (f) f.focus(); speak(t("Display. Brightness and theme.","العرض. السطوع والمظهر.")); }
+function closeSheet(silent){ if (!S.sheet) return; S.sheet = false; drawSheet(); if (!silent) { const b = $("#bbtn"); if (b) b.focus(); } }
+function setBright(v){ S.bright = +v; savePrefs(); applyDisplay(); const o = $("#bval"); if (o) o.textContent = N(S.bright) + "%"; }
+function setTheme(v){ S.theme = v; savePrefs(); applyDisplay(); drawSheet(); draw(); announce(t("Theme: ","المظهر: ") + themeName(v)); }
+function themeName(v){ return {auto:t("Automatic","تلقائي"), light:t("Light","فاتح"), dark:t("Dark","داكن")}[v]; }
+function setBig(v){ S.big = v; savePrefs(); applyDisplay(); drawSheet(); draw(); }
+function drawSheet(){ const b = $("#sheetbox"); if (!S.sheet) { b.innerHTML = ""; return; }
+ b.innerHTML = `<div class="scrim" onclick="if(event.target===this)closeSheet()"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shh" dir="${S.lang === "ar" ? "rtl" : "ltr"}" lang="${S.lang}" onkeydown="if(event.key==='Escape')closeSheet()">
+ <h2 id="shh">${t("Display","العرض")}</h2>
+ <label class="field"><span>${t("Brightness","السطوع")}: <output id="bval">${N(S.bright)}%</output></span><input type="range" min="40" max="100" step="5" value="${S.bright}" oninput="setBright(this.value)" aria-describedby="bnote"></label>
+ <p class="note" id="bnote">${t("Dims the app only. Your phone's own brightness stays the same.","يخفّف إضاءة التطبيق فقط، وسطوع جوالك نفسه لا يتغير.")}</p>
+ <div class="lbl" style="margin-top:16px" id="thl">${t("Theme","المظهر")}</div>
+ <div class="seg full" role="radiogroup" aria-labelledby="thl">${["auto","light","dark"].map(v => `<button role="radio" aria-checked="${S.theme === v}" onclick="setTheme('${v}')">${themeName(v)}</button>`).join("")}</div>
+ <div class="lbl" style="margin-top:16px" id="txl">${t("Text size","حجم النص")}</div>
+ <div class="seg full" role="radiogroup" aria-labelledby="txl"><button role="radio" aria-checked="${!S.big}" onclick="setBig(false)">${t("Normal","عادي")}</button><button role="radio" aria-checked="${!!S.big}" onclick="setBig(true)">${t("Large","كبير")}</button></div>
+ <div class="btns"><button class="btn p" onclick="closeSheet()">${t("Done","تم")}</button></div></div></div>`; }
+/* ---------- header + tabs ---------- */
+function header(){
+ const sub = S.role === "student" ? t("Student","طالب") : S.role === "instructor" ? t("Instructor","أستاذ المقرر") : S.role === "it" ? t("IT Services","تقنية المعلومات") : t("AI 418 prototype · v3","نموذج AI 418 · الإصدار ٣");
+ const bk = S.view === "setup" ? `<button class="ib" onclick="signOut()" aria-label="${t("Back to sign in","رجوع إلى تسجيل الدخول")}">${ic("back",22,"flip")}<span class="lb">${t("Back","رجوع")}</span></button>`
+  : S.hist.length && S.view !== "login" ? `<button class="ib" onclick="back()" aria-label="${t("Back","رجوع")}">${ic("back",22,"flip")}<span class="lb">${t("Back","رجوع")}</span></button>` : `<span class="mark" aria-hidden="true">${MARK}</span>`;
+ return `<header class="hd">${bk}<div class="ttl"><b>${t("myCalendar","تقويمي")}</b><small>${sub}</small></div>
+ <button class="ib" onclick="toggleVoice()" aria-pressed="${S.voice}" aria-label="${t("Voice guide, reads the screen aloud","الدليل الصوتي، يقرأ الشاشة بصوت")}"${S.view === "login" ? "" : co(8)}>${ic("spk")}<span class="lb">${t("Voice","صوت")}</span></button>
+ <button class="ib" id="bbtn" onclick="openSheet()" aria-haspopup="dialog" aria-label="${t("Brightness and theme","السطوع والمظهر")}"${co(9)}>${ic("sun")}<span class="lb">${t("Light","سطوع")}</span></button>
+ <button class="ib" onclick="setLang('${S.lang === "ar" ? "en" : "ar"}')" aria-label="${S.lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}" lang="${S.lang === "ar" ? "en" : "ar"}">${S.lang === "ar" ? "EN" : "ع"}</button></header>`; }
+function tabs(){
+ let T = [];
+ if (S.role === "student") T = [["home",t("Home","الرئيسية"),"home"],["courses",t("Courses","المقررات"),"book"],["cal",t("Calendar","التقويم"),"cal"],["alerts",t("Alerts","التنبيهات"),"bell"],["more",t("More","المزيد"),"more"]];
+ if (S.role === "instructor") T = [["ihome",t("My courses","مقرراتي"),"book"],["iimport",t("Import","استيراد"),"up"],["more",t("More","المزيد"),"more"]];
+ if (S.role === "it") T = [["ahome",t("Dashboard","اللوحة"),"grid"],["acat",t("Catalog","الدليل"),"book"],["ausers",t("Accounts","الحسابات"),"users"],["more",t("More","المزيد"),"more"]];
+ if (!T.length) return "";
+ const owner = {exam:"home", saved:"home", course:"courses", noresult:"courses", browse:"courses", program:"more", install:"more", iedit:"ihome", idone:"ihome", feedback:"more", fball:"ahome"};
+ const cur = owner[S.view] || S.view;
+ const un = myAlerts().filter(a => !S.seen[a.id]).length;
+ return `<nav class="tabs" aria-label="${t("Navigation","التنقل")}">` + T.map(x => `<button onclick="tabGo('${x[0]}')"${cur === x[0] ? ' aria-current="page"' : ""}>${ic(x[2])}<span>${x[1]}</span>${x[0] === "alerts" && un ? `<em class="badge" aria-label="${N(un)} ${t("new","جديد")}">${N(un)}</em>` : ""}</button>`).join("") + `</nav>`; }
+function tabGo(v){ if (v === "courses") { S.q = ""; S.va = null; vaStop(true); } if (v === "cal") { S.calSel = null; S.calM = null; } go(v, {push:true}); }
+function setLang(l){ S.lang = l; savePrefs(); draw(); drawToast(); drawSheet(); announce(l === "ar" ? "العربية" : "English"); }
+/* ---------- screens ---------- */
+const V = {};
+V.login = () => {
+ const r = S.loginRole, err = S.loginErr;
+ return `<main><div class="lhero"><div class="logo"><span class="mark" aria-hidden="true">${MARK}</span><div><b>${t("myCalendar","تقويمي")}</b><small>${t("تقويمي","myCalendar")}</small></div></div>
+ <h1 class="sr">${t("Sign in to myCalendar","تسجيل الدخول إلى تقويمي")}</h1>
+ <p data-say>${t("Exam dates and chapters from your instructors, in one place. You hear about every change.","مواعيد الاختبارات وفصولها من أستاذ المقرر، في مكان واحد. ويصلك كل تغيير.")}</p></div>
+ <button class="sw" role="switch" aria-checked="${S.voice}" onclick="toggleVoice()" style="margin-top:10px"${co(8)}><span>${ic("spk",20)} ${t("Voice guide (reads every screen)","الدليل الصوتي (يقرأ كل شاشة)")}</span><span class="st" aria-hidden="true">${S.voice ? t("On","يعمل") : t("Off","متوقف")}<span class="tg" aria-hidden="true"></span></span></button>
+ <h2 id="rl">${t("Sign in as","سجّل الدخول كـ")}</h2>
+ <div class="seg full" role="radiogroup" aria-labelledby="rl"${co(10)}>${[["student",t("Student","طالب")],["instructor",t("Instructor","أستاذ")],["it",t("IT","تقنية المعلومات")]].map(x => `<button role="radio" aria-checked="${r === x[0]}" onclick="S.loginRole='${x[0]}';S.loginErr=null;draw()">${x[1]}</button>`).join("")}</div>
+ <label class="field"><span>${t("University ID","الرقم الجامعي")}</span><input id="uid" class="inp" inputmode="numeric" autocomplete="username" value="${esc(S.ids[r])}" ${err === "id" ? 'aria-invalid="true" aria-describedby="lerr"' : ""} oninput="S.ids[S.loginRole]=this.value" dir="ltr"></label>
+ ${err === "id" ? `<div class="err" id="lerr" role="alert">${ic("alert",18)}<span>${r === "student" ? t("A student ID has 7 digits, like 4410001.","الرقم الجامعي للطالب ٧ أرقام، مثل 4410001.") : t("A staff ID has 4 digits, like 1002.","رقم الموظف ٤ أرقام، مثل 1002.")}</span></div>` : ""}
+ <label class="field"><span>${t("Password","كلمة المرور")}</span><input id="pw" class="inp" type="password" autocomplete="current-password" value="${esc(S.pw)}" ${err === "pw" ? 'aria-invalid="true" aria-describedby="lerr"' : ""} oninput="S.pw=this.value" dir="ltr"></label>
+ ${err === "pw" ? `<div class="err" id="lerr" role="alert">${ic("alert",18)}<span>${t("The password needs at least 6 characters. Forgot it? IT can reset it.","كلمة المرور ٦ خانات على الأقل. نسيتها؟ تقنية المعلومات تعيد تعيينها.")}</span></div>` : ""}
+ <div class="btns"><button class="btn p" onclick="signIn()">${t("Sign in","تسجيل الدخول")}</button></div>
+ <p class="demo">${t("Student prototype for AI 418. Demo accounts are filled in; do not type your real password.","نموذج أولي لمشروع مقرر AI 418. الحسابات التجريبية جاهزة؛ لا تكتب كلمة مرورك الحقيقية.")}</p>
+ <div class="sp"></div><p class="demo">${t("Made for Prince Mugrin University students · team UxDeVo","صُمم لطلاب جامعة الأمير مقرن · فريق UxDeVo")}</p></main>`; };
+function signIn(){ const r = S.loginRole, id = (S.ids[r] || "").trim(), ok = r === "student" ? /^\d{7}$/.test(id) : /^\d{4}$/.test(id);
+ if (!ok) { S.loginErr = "id"; draw(); $("#uid").focus(); announce(r === "student" ? t("A student ID has 7 digits.","الرقم الجامعي للطالب ٧ أرقام.") : t("A staff ID has 4 digits.","رقم الموظف ٤ أرقام.")); return; }
+ if ((S.pw || "").length < 6) { S.loginErr = "pw"; draw(); $("#pw").focus(); announce(t("The password needs at least 6 characters.","كلمة المرور ٦ خانات على الأقل.")); return; }
+ S.loginErr = null; S.role = r; S.hist = []; S.view = r === "student" ? (S.setup ? "home" : "setup") : r === "instructor" ? "ihome" : "ahome"; S.nav = true; draw(); }
+/* S1b: first screen after a student signs in — choose college, major, year and semester */
+function setupOpt(id, on, label, sub, k, v){ return `<button id="${id}" class="card opt" role="radio" aria-checked="${on}" onclick="pick('${k}','${v}')"><span class="rd" aria-hidden="true"></span><span class="bd"><b>${label}</b>${sub ? `<small>${sub}</small>` : ""}</span></button>`; }
+function picked(label, value, k){ return `<div class="pick"><span class="bd"><small>${label}</small><b>${value}</b></span><button class="linkbtn" onclick="unpick('${k}')" aria-label="${t("Change ","غيّر ") + label}">${t("Change","تغيير")}</button></div>`; }
+function pick(k, v){ const d = S.sdraft;
+ if (k === "col") S.sdraft = {col:v, prog:null, year:null, sem:null}; else if (k === "prog") { d.prog = v; d.year = null; d.sem = null; } else if (k === "year") { d.year = +v; d.sem = null; } else d.sem = +v;
+ S.setupErr = null; draw();
+ const f = k === "col" ? '[aria-labelledby="stm"] button' : k === "prog" ? '[aria-labelledby="sty"] button' : k === "year" ? "#y_" + v : "#s_" + v; const el = document.querySelector(f); if (el) el.focus();
+ announce(k === "col" ? L(colOf(v).n) : k === "prog" ? L(progOf(v).n) : k === "year" ? t("Year ","السنة ") + N(v) : semName(+v)); }
+function unpick(k){ if (k === "col") S.sdraft = {col:null, prog:null, year:null, sem:null}; else Object.assign(S.sdraft, {prog:null, year:null, sem:null}); S.setupErr = null; draw();
+ const el = document.querySelector(k === "col" ? '[aria-labelledby="stc"] button' : '[aria-labelledby="stm"] button'); if (el) el.focus(); }
+V.setup = () => { const d = S.sdraft || (S.sdraft = {col:null, prog:null, year:null, sem:null}), p = d.prog ? progOf(d.prog) : null, er = S.setupErr;
+ const yrs = p && p.plan.length ? [...new Set(p.plan.map(c => c.y))].sort() : [1,2,3,4];
+ const sems = [[1,t("First","الأول")],[2,t("Second","الثاني")]].concat(p && d.year && p.plan.some(c => c.y === d.year && c.s === 3) ? [[3,t("Summer","الصيفي")]] : []);
+ const list = p && d.year && d.sem ? semCourses(p, d.year, d.sem) : [];
+ const step = (n, id, label) => `<h2 class="step" id="${id}"><span class="n" aria-hidden="true">${N(n)}</span>${label}</h2>`;
+ return `<main><h1>${t("Your major and semester","تخصصك وفصلك الدراسي")}</h1>
+ <p class="mut" data-say>${t("Choose them once. Home will show the courses and exams of this semester. You can change them later in More.","اخترها مرة وحدة، وتعرض لك الرئيسية مقررات واختبارات هذا الفصل. تقدر تغيّرها لاحقًا من المزيد.")}</p>
+ ${step(1, "stc", t("College","الكلية"))}
+ ${d.col ? picked(t("College","الكلية"), esc(L(colOf(d.col).n)), "col") : `<div role="radiogroup" aria-labelledby="stc">${COL.map(c => setupOpt("c_" + c.id, false, esc(L(c.n)), N(PROG.filter(x => x.col === c.id).length) + " " + t("majors","تخصصات"), "col", c.id)).join("")}</div>`}
+ ${d.col ? step(2, "stm", t("Major","التخصص")) + (d.prog ? `<div${co(7)}>${picked(t("Major","التخصص"), esc(L(p.n)), "prog")}</div>` : `<div role="radiogroup" aria-labelledby="stm"${co(7)}>${PROG.filter(x => x.col === d.col).map(x => setupOpt("p_" + x.id, false, esc(L(x.n)), x.plan.length ? N(x.plan.length) + " " + t("courses in the study plan","مقررًا في الخطة الدراسية") : t("Study plan not on the website yet","الخطة غير منشورة في الموقع بعد"), "prog", x.id)).join("")}</div>`) : ""}
+ ${d.prog ? `${step(3, "sty", t("Year","السنة الدراسية"))}
+ <div class="seg full" role="radiogroup" aria-labelledby="sty">${yrs.map(y => `<button id="y_${y}" role="radio" aria-checked="${d.year === y}" onclick="pick('year','${y}')">${t("Year","السنة")} ${N(y)}</button>`).join("")}</div>
+ ${step(4, "sts", t("Semester","الفصل الدراسي"))}
+ <div class="seg full" role="radiogroup" aria-labelledby="sts">${sems.map(s => `<button id="s_${s[0]}" role="radio" aria-checked="${d.sem === s[0]}" onclick="pick('sem','${s[0]}')">${s[1]}</button>`).join("")}</div>` : ""}
+ ${p && d.year && d.sem ? (p.plan.length ? `<div class="box" data-say><b>${list.length ? pl(list.length, "course this semester", "courses this semester", "مقررات هذا الفصل") : t("No courses in the study plan for this semester","لا توجد مقررات في الخطة لهذا الفصل")}</b>${list.length ? `<div class="cl">${list.map(c => `<span class="chip">${cd(c)}</span>`).join("")}</div>` : ""}</div>`
+  : `<p class="box" data-say>${t("This study plan is not on the university website yet. After you continue, add your courses one by one from Courses.","هذه الخطة غير منشورة في موقع الجامعة بعد. بعد المتابعة أضف مقرراتك واحدًا واحدًا من المقررات.")}</p>`) : ""}
+ ${er ? `<div class="err" id="serr" role="alert">${ic("alert",18)}<span>${er}</span></div>` : ""}
+ <div class="sp"></div><div class="btns"><button class="btn p" onclick="finishSetup()">${t("Continue","متابعة")} ${ic("chev",20,"flip")}</button></div></main>`; };
+function finishSetup(){ const d = S.sdraft || {};
+ const miss = !d.col ? t("Choose your college first.","اختر كليتك أولًا.") : !d.prog ? t("Choose your major.","اختر تخصصك.") : !d.year ? t("Choose your year.","اختر سنتك الدراسية.") : !d.sem ? t("Choose your semester.","اختر فصلك الدراسي.") : null;
+ if (miss) { S.setupErr = miss; draw(); announce(miss); const e = $("#serr"); if (e) e.scrollIntoView({block:"center"}); return; }
+ const p = progOf(d.prog); S.prog = d.prog; S.year = d.year; S.sem = d.sem; S.my = semCourses(p, d.year, d.sem); S.setup = true; S.sdraft = null; S.setupErr = null; ensureSample();
+ S.hist = []; S.view = "home"; S.nav = true; draw(); announce(t("Saved. Here are your exams for this semester.","تم الحفظ. هذه اختبارات فصلك.")); }
+function nextParticipant(l){ vaStop(true); try { localStorage.removeItem("mycal-prefs-v2"); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {}
+ Object.assign(S, {lang:l, theme:"light", bright:100, big:false, voice:false, hijri:false, sort:"foryou", role:"student", prog:"ai", year:1, sem:1, setup:true, seen:{}, opens:{}, why:false, va:null, vq:"", q:"", course:null, exam:null, hist:[], savedInfo:null, toast:null, sheet:false});
+ S.my = semCourses(progOf("ai"), 1, 1); E.forEach(e => S.rem[e.id] = {d1:true, h2:true, m10:false}); S.notif = {exam:true, due:true, chg:true};
+ S.view = "home"; S.nav = true; drawToast(); drawSheet(); draw(); }
+function signOut(){ S.role = null; S.hist = []; S.view = "login"; S.nav = true; draw(); announce(t("Signed out","تم تسجيل الخروج")); }
+function itemCard(e, hero, rsn){ const pa = pendingAlert(e.id);
+ return `<button class="card${hero ? " hero" : ""}" onclick="openExam('${e.id}')"><span class="dt"><span>${new Intl.DateTimeFormat(loc(), {weekday:"short"}).format(e.d)}</span><strong>${new Intl.DateTimeFormat(loc(), {day:"numeric"}).format(e.d)}</strong></span><span class="bd"><b>${esc(L(e.n))}</b><small>${cd(e.c)} · ${fT(e.d)}${e.ch.length ? " · " + chShort(e.c, e.ch) : ""}</small>${rsn ? `<span class="rsn">${ic("spark",13)} ${rsn}</span>` : ""}</span>${pa ? `<span class="chip chg">${t("Changed","تغيّر")}</span>` : `<span class="chip k-${e.k}">${L(kind(e.k))}</span>`}</button>`; }
+V.home = () => {
+ const up = upcoming(), p = progOf(S.prog);
+ const pend = myAlerts().filter(a => !S.seen[a.id]).sort((a, b) => b.at - a.at);
+ const al = pend.map(a => { const e = ex(a.exam), added = a.to.ch.filter(x => !a.fr.ch.includes(x)), rem = a.fr.ch.filter(x => !a.to.ch.includes(x));
+  return `<button class="card alertc" onclick="openExam('${e.id}')" data-say${co(1)}><span class="bd"><span class="chip chg">${ic("alert",15)} ${t("Exam changed","تغيّر موعد اختبار")}</span><b style="margin-top:6px">${cd(e.c)} ${esc(L(e.n))}</b><small style="color:var(--ink)">${t("Now","الآن")}: <strong>${fDT(a.to.d)}</strong>${added.length ? " · " + t("added","أُضيف") + " " + chShort(e.c, added) : ""}${rem.length ? " · " + t("removed","حُذف") + " " + chShort(e.c, rem) : ""}</small><small>${t("By the course instructor","من أستاذ المقرر")}, ${ago(a.at)}</small></span><span class="chev">${ic("chev",20,"flip")}</span></button>`; }).join("");
+ const fy = S.sort === "foryou", pinned = new Set(pend.map(a => a.exam));
+ const list = fy ? rankForYou(up.filter(e => !pinned.has(e.id))) : up, top = list[0], learning = !Object.keys(S.opens).length;
+ return `<main><h1>${t("My exams","اختباراتي")}</h1>
+ <p class="prog">${esc(L(p.n))} · ${t("Year","السنة")} ${N(S.year)} · ${semName(S.sem)} <button class="linkbtn" onclick="go('program')">${t("Change","تغيير")}</button></p>
+ ${al}
+ <div class="hrow"><h2 id="ordh">${fy ? t("First for you","الأهم لك أولًا") : t("Next up","القادم")}</h2>
+ <div class="seg" role="radiogroup" aria-label="${t("Order of the list","ترتيب القائمة")}"><button role="radio" aria-checked="${fy}" onclick="setSort('foryou')">${ic("spark",15)} ${t("For you","لك")}</button><button role="radio" aria-checked="${!fy}" onclick="setSort('date')">${t("By date","بالتاريخ")}</button></div></div>
+ ${fy ? `<p class="ailine"><span class="aitag">${ic("spark",13)} ${t("Smart order","ترتيب ذكي")}</span><span>${learning ? t("Still learning what you open. For now: exams first, then the nearest.","ما زال يتعلّم ما تفتحه. الآن: الاختبارات أولًا ثم الأقرب.") : t("Exams first, the nearest, and the courses you open most.","الاختبارات أولًا، والأقرب، والمقررات التي تفتحها أكثر.")}</span><button class="linkbtn" style="padding-block:4px" aria-expanded="${S.why}" onclick="S.why=!S.why;draw()">${t("Why this order?","ليش هذا الترتيب؟")}</button></p>${S.why ? whyBox() : ""}` : ""}
+ ${top ? `${itemCard(top, true, fy ? reasonOf(top) : "").replace('class="card hero"', 'class="card hero" data-say')}<p class="sm mut" style="margin-top:6px">${inDays(top.d)}</p>` : `<p class="box">${t("Nothing coming up. Add your courses to see their exams.","لا يوجد شيء قريب. أضف مقرراتك لتظهر اختباراتها.")}</p>`}
+ <h2>${t("Coming up","المواعيد القادمة")}</h2>${list.slice(1, 6).map(e => itemCard(e, false, fy ? reasonOf(e) : "")).join("")}
+ </main>`; };
+/* ---------- AI layer 1: adaptive order (a simple rule-based ranking that learns from taps) ---------- */
+function daysLeft(e){ return Math.max(0, Math.round((new Date(e.d.getFullYear(), e.d.getMonth(), e.d.getDate()) - TODAY) / 864e5)); }
+const KW = {exam:3, quiz:2, due:1};
+function score(e){ return (KW[e.k] || 1) * Math.max(0, 21 - daysLeft(e)) + (S.opens[e.c] || 0) * 6; }
+function rankForYou(xs){ return xs.slice().sort((a, b) => score(b) - score(a) || a.d - b.d); }
+function reasonOf(e){ const d = daysLeft(e), o = S.opens[e.c] || 0;
+ const when = d === 0 ? t("today","اليوم") : d === 1 ? t("tomorrow","غدًا") : t("in " + d + " days","بعد " + N(d) + (d <= 10 ? " أيام" : " يومًا"));
+ const what = {exam:t("Exam","اختبار"), quiz:t("Quiz","اختبار قصير"), due:t("Deadline","تسليم")}[e.k];
+ return what + " " + when + (o ? t(" · you opened this course " + o + (o === 1 ? " time" : " times"), " · فتحت هذا المقرر " + (o === 1 ? "مرة واحدة" : o === 2 ? "مرتين" : N(o) + " مرات")) : ""); }
+function whyBox(){ const o = Object.entries(S.opens).sort((a, b) => b[1] - a[1]).slice(0, 3);
+ return `<div class="why" id="whyb"><b>${t("How myCalendar orders this list","كيف يرتّب تقويمي هذه القائمة")}</b><ol>
+ <li>${t("Changed exams stay pinned at the top until you open them.","الاختبار الذي تغيّر يبقى مثبتًا في الأعلى حتى تفتحه.")}</li>
+ <li>${t("Exams come before quizzes, and quizzes before deadlines.","الاختبارات قبل الاختبارات القصيرة، وهي قبل التسليمات.")}</li>
+ <li>${t("Sooner comes higher. After 3 weeks, the date does not count yet.","الأقرب يكون أعلى. ما بعد ٣ أسابيع لا يُحسب بعد.")}</li>
+ <li>${t("Courses you open more move up.","المقررات التي تفتحها أكثر تصعد للأعلى.")} ${o.length ? t("You opened: ","فتحت: ") + o.map(x => `${cd(x[0])} ×${N(x[1])}`).join(t(", ","، ")) : t("You have not opened any yet.","لم تفتح أي مقرر بعد.")}</li></ol>
+ <p class="sm" style="margin-top:8px">${t("Not right for you? The dates never change, only the order.","الترتيب غير مناسب؟ المواعيد نفسها لا تتغير، فقط الترتيب.")}</p>
+ <div class="btns" style="margin-top:10px"><button class="btn" onclick="setSort('date')">${t("Sort by date instead","رتّب بالتاريخ بدلًا من ذلك")}</button><button class="btn" onclick="resetLearning()">${ic("reset",18)} ${t("Forget what I opened","انسَ ما فتحته")}</button></div></div>`; }
+function setSort(m){ if (S.sort === m) return; const old = S.sort; S.sort = m; S.why = false; savePrefs(); draw();
+ act(m === "date" ? t("Sorted by date. Smart order is off.","رُتّبت بالتاريخ. الترتيب الذكي متوقف.") : t("Smart order is on.","الترتيب الذكي يعمل."), () => { S.sort = old; savePrefs(); }); }
+function resetLearning(){ const old = Object.assign({}, S.opens); S.opens = {}; draw(); act(t("Forgotten. The order now uses dates and exam type only.","تم النسيان. الترتيب الآن بالتاريخ ونوع الاختبار فقط."), () => { S.opens = old; }); }
+function openTG(){ announce(t("Opening the UPM Telegram channel","فتح قناة الجامعة في تيليجرام")); }
+function openExam(id){ const e = ex(id); if (e) S.opens[e.c] = (S.opens[e.c] || 0) + 1; S.exam = id; go("exam", {push:true}); }
+function openCourse(c){ S.opens[c] = (S.opens[c] || 0) + 1; S.course = c; go("course", {push:true}); }
+/* courses + search */
+function norm(s){ return String(s).toUpperCase().replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\s+/g, " ").trim(); }
+function searchC(q){ q = norm(q); if (!q) return []; const qc = q.replace(/\s/g, "");
+ return Object.values(CRS).filter(c => c.code.replace(/\s/g, "").includes(qc) || c.title.toUpperCase().includes(q) || (AR_T[c.code] || "").includes(q)).sort((a, b) => a.code.localeCompare(b.code)).slice(0, 30); }
+function lev(a, b){ const m = a.length, n = b.length, d = []; for (let i = 0; i <= m; i++) { d[i] = [i]; } for (let j = 1; j <= n; j++) d[0][j] = j; for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
+function suggest(q){ q = norm(q).replace(/\s/g, ""); const fy = S.sort === "foryou"; return Object.values(CRS).map(c => ({c, s:lev(q, c.code.replace(/\s/g, "")) - (fy ? (S.my.includes(c.code) ? 1.5 : 0) + Math.min(S.opens[c.code] || 0, 3) * 0.3 : 0)})).sort((a, b) => a.s - b.s || a.c.code.localeCompare(b.c.code)).slice(0, 4).map(x => x.c); }
+function crsRow(c){ const n = E.filter(e => e.c === c.code).length; return `<button class="crs" onclick="openCourse('${c.code}')"><span class="bd"><b>${cd(c.code)}</b> ${ctitle(c.code)}<small>${c.cr ? pl(c.cr,"credit","credits","ساعات") + " · " : ""}${pl(c.progs.length,"major","majors","تخصص")}${n ? " · " + pl(n,"date","dates","مواعيد") : ""}</small></span>${ic("chev",18,"flip")}</button>`; }
+V.courses = () => {
+ const res = searchC(S.q);
+ return `<main><h1>${t("Courses","المقررات")}</h1><p class="mut sm" data-say>${t("Find any course at UPM: ","ابحث عن أي مقرر في الجامعة: ")}${N(COL.length)} ${t("colleges","كليات")}${t(", ","، ")}${N(PROG.length)} ${t("majors","تخصصًا")}${t(", ","، ")}${N(Object.keys(CRS).length)} ${t("courses","مقررًا")}.</p>
+ <form onsubmit="event.preventDefault();doSearch()" role="search"${co(7)}><label class="field"><span>${t("Course code or name","رمز المقرر أو اسمه")}</span>
+ <div class="srow"><span class="sbox">${ic("search",20)}<input id="q" class="inp" value="${esc(S.q)}" placeholder="${t("e.g. MATH 101","مثال: MATH 101")}" oninput="S.q=this.value;liveRes()" autocomplete="off" enterkeyhint="search"></span><button type="button" class="ib" style="width:50px;height:50px" onclick="vaListen()" aria-label="${t("Ask by voice","اسأل بالصوت")}">${ic("mic")}<span class="lb">${t("Mic","صوت")}</span></button></div></label>
+ <div class="btns" style="margin-top:10px"><button class="btn p" type="submit">${ic("search",20)} ${t("Search","بحث")}</button></div></form>
+ ${vaPanel()}
+ <div id="res" aria-live="polite">${resHTML(res)}</div>
+ <h2>${t("My courses","مقرراتي")} (${N(S.my.length)})</h2>${S.my.map(c => CRS[c] ? crsRow(CRS[c]) : "").join("")}
+ <div class="btns"><button class="btn" onclick="S.browse={col:null,prog:null,yr:1};go('browse',{push:true})">${ic("grid",20)} ${t("Browse all colleges and majors","تصفّح كل الكليات والتخصصات")}</button></div></main>`; };
+function resHTML(res){ if (!S.q.trim()) return ""; return `<h2>${t("Results","النتائج")} (${N(res.length)})</h2>` + (res.length ? res.slice(0, 12).map(crsRow).join("") : `<p class="mut sm">${t("No match yet. Press Search to see the closest courses.","لا يوجد تطابق بعد. اضغط بحث لترى أقرب المقررات.")}</p>`); }
+function liveRes(){ const r = $("#res"); if (r) r.innerHTML = resHTML(searchC(S.q)); }
+function doSearch(){ const q = S.q.trim(); if (!q) { $("#q").focus(); announce(t("Type a course code or name first.","اكتب رمز المقرر أو اسمه أولًا.")); return; } const r = searchC(q); if (!r.length) { go("noresult", {push:true}); return; } if (r.length === 1) { openCourse(r[0].code); return; } liveRes(); announce(N(r.length) + " " + t("results","نتيجة")); }
+/* ---------- AI layer 2: conversational — ask by voice (Web Speech API) or by typing ---------- */
+function vnorm(s){ return String(s || "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[؟?!.,،:;"'«»“”]/g, " ").replace(/\s+/g, " ").trim(); }
+const VA_AL = {"MATH 101":["calculus","calc","تفاضل","التفاضل","حسبان","الحسبان","رياضيات","الرياضيات","ماث"],
+ "PHYS 111":["physics","فيزياء","الفيزياء","فيزيا","الفيزيا","فيزكس"],
+ "CS 111":["computing","programming","computer","حوسبه","الحوسبه","برمجه","البرمجه","الحاسب","كمبيوتر"],
+ "GIAS 101":["islamic","culture","ثقافه","الثقافه","اسلاميه","الاسلاميه"],
+ "ENGL 101":["english","composition","essay","انجليزي","الانجليزي","انقليزي","الانقليزي","مقال","المقال"]};
+const VA_LET = [["ماث","MATH"],["سي اس","CS"],["سي اي اس","CS"],["فيز","PHYS"],["انجل","ENGL"],["اي اي","AI"]];
+const VA_TYPE = [["lab",["lab","مختبر","المختبر","معمل","المعمل","لاب","اللاب"]],["final",["final","نهائي","النهائي","فاينل","الفاينل"]],["mid",["midterm","mid term","mid","ميد","الميد","فصلي","الفصلي","منتصف"]],
+ ["quiz",["quiz","كويز","الكويز","قصير","القصير"]],["due",["assignment","homework","deadline","due","essay","واجب","الواجب","تسليم","التسليم","مقال","المقال"]],["exam",["exam","test","اختبار","الاختبار","امتحان","الامتحان"]]];
+const VA_TN = {lab:["lab exam","اختبار المختبر"], final:["final exam","الاختبار النهائي"], mid:["midterm","الاختبار الفصلي"], quiz:["quiz","الاختبار القصير"], due:["deadline","التسليم"], exam:["exam","الاختبار"]};
+function hasW(n, w){ w = vnorm(w); return (" " + n + " ").includes(" " + w + " ") || (w.length >= 5 && n.includes(w)); }
+function vaType(n){ for (const [k, ws] of VA_TYPE) if (ws.some(w => hasW(n, w))) return k; return null; }
+function vaTypeOk(k, e){ return k === "lab" ? /lab/i.test(e.n[0]) : k === "final" ? /final/i.test(e.n[0]) : k === "mid" ? /midterm/i.test(e.n[0]) : k === "quiz" ? e.k === "quiz" : k === "due" ? e.k === "due" : e.k === "exam"; }
+function vaCourse(n){ /* returns {c, how, word} or null; the student's own courses are tried first */
+ let m = n.match(/\b([a-z]{2,4})\s?(\d{3})\b/); if (m) { const c = m[1].toUpperCase() + " " + m[2]; if (CRS[c]) return {c, how:"code", word:m[0]}; }
+ for (const [ar, en] of VA_LET) { const r = new RegExp(ar + "\\s?(\\d{3})"); const k = n.match(r); if (k && CRS[en + " " + k[1]]) return {c:en + " " + k[1], how:"code", word:k[0]}; }
+ const pool = S.my.concat(Object.keys(VA_AL).filter(c => !S.my.includes(c)));
+ for (const c of pool) { const al = (VA_AL[c] || []).concat(AR_T[c] ? [AR_T[c]] : [], CRS[c] ? [CRS[c].title] : []); const w = al.find(a => hasW(n, a)); if (w) return {c, how:"name", word:w}; }
+ for (const c of Object.keys(CRS)) { const al = [CRS[c].title].concat(AR_T[c] ? [AR_T[c]] : []); const w = al.find(a => a.length > 6 && n.includes(vnorm(a))); if (w) return {c, how:"name", word:w}; }
+ /* unsure: a word that is close to a course name (one or two letters wrong) */
+ const typeW = new Set(VA_TYPE.flatMap(x => x[1].map(vnorm))), words = n.split(" ").filter(w => w.length >= 5 && !typeW.has(w)); let best = null;
+ for (const c of pool) for (const a of (VA_AL[c] || [])) { const an = vnorm(a); if (an.length < 5) continue; for (const w of words) { const d = lev(w, an), lim = Math.min(w.length, an.length) <= 6 ? 1 : 2; if (d <= lim && (!best || d < best.d)) best = {c, how:"close", word:w, d}; } }
+ return best; }
+function vaResolve(txt){ const n = vnorm(txt), k = vaType(n), cr = vaCourse(n), base = {heard:txt, type:k};
+ const soon = (xs) => xs.filter(e => e.d >= TODAY).sort((a, b) => a.d - b.d);
+ if (!cr) { if (k) { const xs = soon(E.filter(e => S.my.includes(e.c) && vaTypeOk(k, e))); if (xs.length) return Object.assign(base, {phase:"choose", items:xs.map(e => e.id), ask:"course"}); }
+  return Object.assign(base, {phase:"nomatch"}); }
+ Object.assign(base, {course:cr.c, how:cr.how, word:cr.word});
+ const all = soon(E.filter(e => e.c === cr.c));
+ if (!all.length) return Object.assign(base, {phase:"none"});
+ const fit = k ? all.filter(e => vaTypeOk(k, e)) : all;
+ const rank = xs => xs.slice().sort((a, b) => (pendingAlert(b.id) ? 1 : 0) - (pendingAlert(a.id) ? 1 : 0) || (KW[b.k] || 0) - (KW[a.k] || 0) || a.d - b.d);
+ if (fit.length === 1 && cr.how !== "close") return Object.assign(base, {phase:"answer", item:fit[0].id});
+ const pool = fit.length ? rank(fit) : rank(all);
+ return Object.assign(base, {phase:"confirm", item:pool[0].id, items:(fit.length ? fit : all).map(e => e.id).filter(id => id !== pool[0].id), missing:k && !fit.length}); }
+function vaAnswer(e){ const a = pendingAlert(e.id), nm = S.lang === "ar" ? ctitleTxt(e.c) : e.c + " " + ctitleTxt(e.c);
+ let s = e.k === "due" ? t(`${L(e.n)} for ${nm}: ${fDT(e.d, true)}.`, `${L(e.n)} لمقرر ${nm}: ${fDT(e.d, true)}.`) : t(`Your ${nm} ${L(e.n).toLowerCase()} is on ${fDT(e.d, true)}.`, `${L(e.n)} لمقرر ${nm} يوم ${fDT(e.d, true)}.`);
+ if (e.ch.length) s += " " + t("It covers ","يشمل ") + chShort(e.c, e.ch) + ".";
+ if (a) { const add = a.to.ch.filter(x => !a.fr.ch.includes(x)); s += " " + t(`The instructor changed it ${ago(a.at)}. It was ${fDT(a.fr.d, true)}.`, `غيّره أستاذ المقرر ${ago(a.at)}، وكان ${fDT(a.fr.d, true)}.`) + (add.length ? " " + t("Added: ","أُضيف: ") + chShort(e.c, add) + "." : ""); }
+ return s; }
+function vaBotText(v){ if (!v) return "";
+ if (v.phase === "answer") return vaAnswer(ex(v.item));
+ if (v.phase === "confirm") { const e = ex(v.item); return (v.missing ? t(`I found no ${VA_TN[v.type][0]} in ${v.course}. `, `ما وجدت ${VA_TN[v.type][1]} في ${ctitleTxt(v.course)}. `) : "") + t(`Did you mean: ${e.c} ${L(e.n)}?`, `هل تقصد: ${L(e.n)} لمقرر ${ctitleTxt(e.c)}؟`); }
+ if (v.phase === "choose") return v.ask === "course" ? t("Which course? Choose one:","أي مقرر؟ اختر واحدًا:") : t("Choose one:","اختر واحدًا:");
+ if (v.phase === "none") return t(`${v.course} has no dates posted yet. You will get an alert when the instructor posts one.`, `مقرر ${ctitleTxt(v.course)} ليس له مواعيد منشورة بعد. سيصلك تنبيه عندما ينشرها أستاذ المقرر.`);
+ if (v.phase === "nomatch") return (v.heard ? t("Sorry, I did not understand which course you mean.","عذرًا، لم أفهم أي مقرر تقصد.") : t("Sorry, I did not hear anything.","عذرًا، لم أسمع شيئًا.")) + " " + t("Try: “When is my Calculus midterm?”","جرّب: «متى اختبار التفاضل الفصلي؟»");
+ if (v.phase === "noperm") return t("The microphone is blocked for this page. Allow the microphone, or type your question below.","الميكروفون محجوب في هذه الصفحة. اسمح للميكروفون، أو اكتب سؤالك تحت.");
+ if (v.phase === "nosupport") return t("This browser cannot listen. Open the app in Chrome, or type your question below.","هذا المتصفح لا يستطيع الاستماع. افتح التطبيق في كروم، أو اكتب سؤالك تحت.");
+ return ""; }
+let REC = null;
+function vaStop(silent){ if (REC) { const r = REC; REC = null; try { r.abort(); } catch (e) {} } if (S.va && S.va.phase === "listening") { S.va = null; if (!silent) draw(); } }
+function vaListen(){ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+ if (REC) { vaStop(); return; }
+ if (S.view !== "courses") { S.q = ""; S.hist.push(snap()); S.view = "courses"; S.nav = true; }
+ if (!SR) { S.va = {phase:"nosupport"}; draw(); vaSay(); vaFocus(); return; }
+ try { speechSynthesis.cancel(); } catch (e) {}
+ let r; try { r = new SR(); } catch (e) { S.va = {phase:"nosupport"}; draw(); vaSay(); return; }
+ REC = r; r.lang = S.lang === "ar" ? "ar-SA" : "en-US"; r.interimResults = false; r.maxAlternatives = 3; let got = false;
+ r.onresult = ev => { got = true; if (REC !== r) return; REC = null; const alts = Array.from(ev.results[0]).map(x => x.transcript); vaAsk(alts, "voice"); };
+ r.onerror = ev => { if (REC !== r) return; REC = null; S.va = /not-allowed|service-not-allowed|audio-capture/.test(ev.error) ? {phase:"noperm"} : {phase:"nomatch", heard:""}; draw(); vaSay(); vaFocus(); };
+ r.onend = () => { if (REC !== r) return; REC = null; if (!got) { S.va = {phase:"nomatch", heard:""}; draw(); vaSay(); vaFocus(); } };
+ S.va = {phase:"listening"}; draw(); vaFocus();
+ try { r.start(); announce(t("Listening. Say a course and an exam.","أستمع. قل المقرر والاختبار.")); } catch (e) { REC = null; S.va = {phase:"noperm"}; draw(); vaSay(); } }
+function vaAsk(input, how){ const alts = (Array.isArray(input) ? input : [input]).map(s => String(s || "").trim()).filter(Boolean);
+ if (!alts.length) { S.va = {phase:"nomatch", heard:"", how}; draw(); vaSay(); vaFocus(); return; }
+ let res = null; for (const a of alts) { const r = vaResolve(a); if (!res || (res.phase === "nomatch" && r.phase !== "nomatch")) res = r; if (r.phase === "answer") { res = r; break; } }
+ res.how2 = how; S.va = res; S.vq = ""; draw(); vaSay(); vaFocus(); }
+function vaSay(){ const v = S.va; if (!v || v.phase === "listening") return; const txt = vaBotText(v); if (txt) { const l = $("#live"); if (l) { l.textContent = ""; setTimeout(() => { l.textContent = txt; }, 30); } listen(txt); } }
+function vaFocus(){ setTimeout(() => { const o = $("#vaout"); if (o) o.scrollIntoView({block:"nearest", behavior:"smooth"}); }, 60); }
+function vaYes(){ const v = S.va; S.va = Object.assign({}, v, {phase:"answer", confirmed:true}); draw(); vaSay(); }
+function vaNo(){ const v = S.va; if (v.items && v.items.length) S.va = Object.assign({}, v, {phase:"choose", ask:"item"}); else S.va = Object.assign({}, v, {phase:"nomatch"}); draw(); vaSay(); }
+function vaPick(id){ S.va = Object.assign({}, S.va, {phase:"answer", item:id, confirmed:true}); draw(); vaSay(); }
+function vaClear(){ S.va = null; try { speechSynthesis.cancel(); } catch (e) {} draw(); }
+function vaPanel(){ const v = S.va, lis = v && v.phase === "listening";
+ return `<section class="va" aria-labelledby="vah"><h2 id="vah">${ic("mic",20)} ${t("Ask myCalendar","اسأل تقويمي")} <span class="aitag">${ic("spark",13)} AI</span></h2>
+ <p class="mut sm">${t("Say a course and an exam, like “When is my Calculus midterm?”","قل المقرر والاختبار، مثل «متى اختبار التفاضل الفصلي؟»")}</p>
+ <div class="btns" style="margin-top:10px"><button class="btn mic${lis ? "" : " p"}" aria-pressed="${!!lis}" onclick="vaListen()">${lis ? `<span class="pulse" aria-hidden="true"></span> ${t("Listening… tap to stop","أستمع… اضغط للإيقاف")}` : `${ic("mic",20)} ${t("Ask by voice","اسأل بالصوت")}`}</button></div>
+ <form onsubmit="event.preventDefault();vaAsk($('#vq').value,'typed')" style="margin-top:4px"><label class="field" style="margin-top:10px"><span class="sm">${t("Or type your question","أو اكتب سؤالك")}</span>
+ <div class="srow"><input id="vq" class="inp" value="${esc(S.vq)}" oninput="S.vq=this.value" autocomplete="off" enterkeyhint="send" placeholder="${t("When is my Physics quiz?","متى كويز الفيزياء؟")}"><button class="btn sm2" type="submit">${t("Ask","اسأل")}</button></div></label></form>
+ <div id="vaout" aria-live="polite">${vaOut()}</div></section>`; }
+function vaOut(){ const v = S.va; if (!v) return "";
+ const you = v.heard !== undefined && v.phase !== "listening" ? `<div class="bub you"><span class="who">${t("You","أنت")}${v.how2 === "voice" ? " " + ic("mic",12) : ""}</span>${v.heard ? `<bdi>${esc(v.heard)}</bdi>` : `<span class="mut">${t("(nothing heard)","(لم يُسمع شيء)")}</span>`}</div>` : "";
+ const bot = txt => `<div class="bub bot" data-say><span class="who">${ic("spark",12)} ${t("myCalendar","تقويمي")}</span>${esc(txt)}</div>`;
+ const und = v.course ? `<div class="und"><span class="chip">${t("Course","المقرر")}: ${cd(v.course)}</span>${v.type ? `<span class="chip">${t("Asked for","السؤال عن")}: ${L(VA_TN[v.type])}</span>` : ""}${v.how === "close" ? `<span class="chip chg">${t("Not sure","غير متأكد")}</span>` : ""}</div>` : "";
+ if (v.phase === "listening") return `<div class="bub bot" role="status"><span class="who">${ic("spark",12)} ${t("myCalendar","تقويمي")}</span><span class="pulse" aria-hidden="true"></span> ${S.lang === "ar" ? "أستمع بالعربية…" : "Listening in English…"} ${t("Say a course and an exam.","قل المقرر والاختبار.")}</div>`;
+ if (v.phase === "answer") { const e = ex(v.item);
+  return you + bot(vaBotText(v)) + und + itemCard(e) + `<div class="two"><button class="btn p" onclick="openExam('${e.id}')">${t("Open the details","افتح التفاصيل")}</button><button class="btn" onclick="vaSay()">${ic("play",16)} ${t("Hear it again","أعد القراءة")}</button></div>
+  <div class="row" style="margin-top:4px"><button class="linkbtn" onclick="vaListen()">${t("Not this? Ask again","ليس هذا؟ اسأل مرة أخرى")}</button><button class="linkbtn" onclick="vaClear()">${t("Clear","مسح")}</button></div>`; }
+ if (v.phase === "confirm") return you + bot(vaBotText(v)) + und + itemCard(ex(v.item)) + `<div class="two"><button class="btn p" onclick="vaYes()">${ic("check",18)} ${t("Yes","نعم")}</button><button class="btn" onclick="vaNo()">${ic("x",18)} ${t("No","لا")}</button></div>`;
+ if (v.phase === "choose") return you + bot(vaBotText(v)) + v.items.map(id => { const e = ex(id); return `<button class="card" onclick="vaPick('${id}')"><span class="bd"><b>${cd(e.c)} ${esc(L(e.n))}</b><small>${fDT(e.d)}</small></span>${ic("chev",18,"flip")}</button>`; }).join("") + `<div class="row" style="margin-top:4px"><button class="linkbtn" onclick="vaListen()">${t("None of these — ask again","ولا واحد — اسأل مرة أخرى")}</button></div>`;
+ if (v.phase === "none") return you + bot(vaBotText(v)) + und + `<div class="two"><button class="btn" onclick="openCourse('${v.course}')">${t("Open the course","افتح المقرر")}</button><button class="btn" onclick="vaListen()">${t("Ask again","اسأل مرة أخرى")}</button></div>`;
+ if (v.phase === "nomatch") return you + `<div class="err" role="alert" style="margin-top:10px">${ic("alert",18)}<span>${esc(vaBotText(v))}</span></div><div class="two"><button class="btn p" onclick="vaListen()">${ic("mic",18)} ${t("Try again","حاول مرة أخرى")}</button><button class="btn" onclick="$('#vq').focus()">${t("Type it instead","اكتبه بدلًا من ذلك")}</button></div>`;
+ return `<div class="err" role="alert" style="margin-top:10px">${ic("alert",18)}<span>${esc(vaBotText(v))}</span></div>`; }
+V.noresult = () => { const sg = suggest(S.q);
+ return `<main><span class="chip" style="align-self:flex-start;margin-bottom:10px">${t("No match","لا يوجد تطابق")}</span>
+ <h1 data-say>${t("No course called","لا يوجد مقرر باسم")} ${t("“","«")}<bdi dir="ltr">${esc(S.q.trim())}</bdi>${t("”","»")}</h1>
+ <p class="mut" data-say>${t("Check the code. These are the closest courses at UPM:","تأكد من الرمز. هذه أقرب المقررات في الجامعة:")}</p>
+ ${S.sort === "foryou" ? `<p class="ailine" style="margin-top:4px"><span class="aitag">${ic("spark",13)} ${t("Smart order","ترتيب ذكي")}</span><span>${t("Your own courses come first.","مقرراتك تظهر أولًا.")}</span></p>` : ""}
+ <div${co(7)}>${sg.map(crsRow).join("")}</div>
+ <div class="sp"></div><div class="btns"><button class="btn p" onclick="back()">${ic("search",20)} ${t("Search again","ابحث مرة أخرى")}</button><button class="btn" onclick="S.browse={col:null,prog:null,yr:1};go('browse',{push:true})">${t("Browse all colleges and majors","تصفّح كل الكليات والتخصصات")}</button></div>
+ <p class="note">${t("Your search text is kept, so you only fix the mistake.","نحتفظ بما كتبت، فتصحّح الخطأ فقط.")}</p></main>`; };
+V.course = () => { const c = CRS[S.course] || {code:S.course, title:"", progs:[], cr:0}; const xs = E.filter(e => e.c === c.code).sort((a, b) => a.d - b.d); const inMy = S.my.includes(c.code);
+ const last = xs.length ? xs.reduce((a, b) => a.upd > b.upd ? a : b) : null;
+ return `<main><h1>${cd(c.code)} ${ctitle(c.code)}</h1>
+ <p class="mut sm">${c.cr ? N(c.cr) + " " + t("credits","ساعات") + " · " : ""}${t("In","ضمن")}: ${c.progs.map(p => esc(L(progOf(p).n).replace(/^(Bachelor of (Science in )?|بكالوريوس )/, ""))).join(t(", ","، "))}</p>
+ <div class="btns" style="margin-top:12px">${inMy ? `<button class="btn" onclick="toggleMy('${c.code}')">${ic("check",20)} ${t("In My courses — remove","ضمن مقرراتي — إزالة")}</button>` : `<button class="btn p" onclick="toggleMy('${c.code}')">${ic("plus",20)} ${t("Add to My courses","أضف إلى مقرراتي")}</button>`}</div>
+ <h2>${t("Exams and deadlines","الاختبارات والتسليمات")}</h2>
+ ${xs.length ? xs.map(e => itemCard(e)).join("") : `<p class="box mut">${t("No dates posted yet. You will get an alert when the instructor posts one.","لم تُنشر مواعيد بعد. سيصلك تنبيه عندما ينشرها أستاذ المقرر.")}</p>`}
+ ${last ? `<p class="note">${t("Last update from the instructor","آخر تحديث من أستاذ المقرر")}: ${ago(last.upd)}</p>` : ""}</main>`; };
+function toggleMy(c){ const was = S.my.slice(); if (S.my.includes(c)) { S.my = S.my.filter(x => x !== c); draw(); act(t("Removed from My courses","أُزيل من مقرراتي"), () => { S.my = was; }); } else { S.my.push(c); draw(); act(t("Added to My courses","أُضيف إلى مقرراتي"), () => { S.my = was; }); } }
+/* key screen: exam detail */
+V.exam = () => { const e = ex(S.exam); if (!e) return V.home(); const a = pendingAlert(e.id), r = S.rem[e.id];
+ const added = a ? a.to.ch.filter(x => !a.fr.ch.includes(x)) : [], removed = a ? a.fr.ch.filter(x => !a.to.ch.includes(x)) : [];
+ const say = `${L(e.n)}, ${e.c} ${ctitleTxt(e.c)}. ${a ? t("Changed. Was ","تغيّر. كان ") + fDT(a.fr.d, true) + t(". Now ",". الآن ") + fDT(e.d, true) : fDT(e.d, true)}. ${e.ch.length ? chShort(e.c, e.ch) : ""}${added.length ? ". " + t("Added: ","أُضيف: ") + chShort(e.c, added) : ""}. ${t("Updated by the course instructor ","حدّثه أستاذ المقرر ") + ago(e.upd)}.`;
+ const rems = [["d1",t("1 day before","قبل يوم")],["h2",t("2 hours before","قبل ساعتين")],["m10",t("10 minutes before","قبل ١٠ دقائق")]];
+ return `<main><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip k-${e.k}">${L(kind(e.k))}</span>${a ? `<span class="chip chg">${ic("alert",15)} ${t("Changed","تغيّر")}</span>` : ""}</div>
+ <h1 style="margin-top:10px">${esc(L(e.n))}</h1><p class="mut">${cd(e.c)} · ${ctitle(e.c)}</p>
+ <div class="box" data-say${co(2)}><h2 class="lbl" style="margin:0 0 6px">${t("Date and time","الموعد")}</h2>
+  ${a ? `<div class="wn"><span class="k">${t("Was","كان")}</span><span class="was"><span class="sr">${t("old date, cancelled:","الموعد القديم، أُلغي:")}</span> ${fDT(a.fr.d)}</span><span class="k">${t("Now","الآن")}</span><span class="now"${S.lang === "ar" ? co(11) : ""}>${fDT(e.d)}</span></div>` : `<div class="wn"><span class="k">${t("On","في")}</span><span class="now">${fDT(e.d)}</span></div>`}
+  ${e.dur ? `<p class="sm mut" style="margin-top:6px">${N(e.dur)} ${t("minutes","دقيقة")} · ${inDays(e.d)}</p>` : `<p class="sm mut" style="margin-top:6px">${inDays(e.d)}</p>`}
+  <div class="seg" role="radiogroup" aria-label="${t("Calendar type","نوع التقويم")}"><button role="radio" aria-checked="${!S.hijri}" onclick="setHijri(false)">${t("Gregorian","ميلادي")}</button><button role="radio" aria-checked="${S.hijri}" onclick="setHijri(true)">${t("Hijri","هجري")}</button></div></div>
+ ${e.ch.length ? `<h2>${CHW[e.c] ? t("Labs in this exam","المختبرات في هذا الاختبار") : t("Chapters in this exam","الفصول في هذا الاختبار")}</h2><ul class="ch" data-say${co(3)}>${e.ch.map(i => `<li><span class="n" aria-hidden="true">${N(i)}</span><span class="t">${chName(e.c, i)}</span>${added.includes(i) ? `<span class="chip chg">${t("Added","أُضيف")}</span>` : ""}</li>`).join("")}${removed.map(i => `<li><span class="n" aria-hidden="true">${N(i)}</span><span class="t was" style="text-decoration:line-through">${chName(e.c, i)}</span><span class="chip">${t("Removed","حُذف")}</span></li>`).join("")}</ul>` : ""}
+ <p class="note"${co(4)}>${ic("edit",15)} ${t("Updated by the course instructor","حدّثه أستاذ المقرر")} · ${fDT(e.upd)} (${ago(e.upd)})</p>
+ <h2 id="rmh">${t("Remind me","ذكّرني")}</h2><div role="group" aria-labelledby="rmh">${rems.map(x => `<button class="sw" role="switch" aria-checked="${!!r[x[0]]}" onclick="togRem('${e.id}','${x[0]}')"><span>${x[1]}</span><span class="st" aria-hidden="true">${r[x[0]] ? t("On","يعمل") : t("Off","متوقف")}<span class="tg" aria-hidden="true"></span></span></button>`).join("")}</div>
+ <div class="btns"><button class="btn" onclick="listen(this.dataset.t)" data-t="${esc(say)}">${ic("play",18)} ${t("Listen to these details","استمع إلى التفاصيل")}</button>
+ <button class="btn p" onclick="confirmExam('${e.id}')"${co(5)}>${ic("check",20)} ${a ? t("Got it — update my calendar","فهمت — حدّث تقويمي") : t("Save my reminders","احفظ التذكيرات")}</button></div></main>`; };
+function setHijri(v){ S.hijri = v; savePrefs(); draw(); announce(v ? t("Hijri dates","التاريخ الهجري") : t("Gregorian dates","التاريخ الميلادي")); }
+function togRem(id, k){ S.rem[id][k] = !S.rem[id][k]; draw(); announce((S.rem[id][k] ? t("On","يعمل") : t("Off","متوقف"))); }
+function remText(id){ const r = S.rem[id], a = []; if (r.d1) a.push(t("1 day before","قبل يوم")); if (r.h2) a.push(t("2 hours before","قبل ساعتين")); if (r.m10) a.push(t("10 minutes before","قبل ١٠ دقائق")); return a.length ? a.join(t(" and "," و")) : ""; }
+function seeInCal(id){ const e = ex(id); S.calSel = new Date(e.d.getFullYear(), e.d.getMonth(), e.d.getDate()); S.calM = new Date(e.d.getFullYear(), e.d.getMonth(), 1); S.hist = [{view:"home", course:null, exam:null, browse:{col:null, prog:null, yr:1}}]; S.view = "cal"; S.nav = true; draw(); }
+function confirmExam(id){ const a = pendingAlert(id); S.savedInfo = {id, alert:a ? a.id : null}; if (a) S.seen[a.id] = true; go("saved", {push:true}); }
+function undoSaved(){ const s = S.savedInfo; if (s && s.alert) delete S.seen[s.alert]; S.savedInfo = null; back(); announce(t("Undone. The change is still waiting for you.","تم التراجع. التغيير ما زال بانتظارك.")); }
+V.saved = () => { const s = S.savedInfo, e = ex(s.id), rt = remText(e.id);
+ return `<main><div class="okc">${ic("check",44)}</div><div class="c"><h1>${s.alert ? t("Your calendar is updated","تم تحديث تقويمك") : t("Reminders saved","تم حفظ التذكيرات")}</h1>
+ <p class="mut" data-say>${esc(L(e.n))}${t(", ","، ")}${cd(e.c)}: <strong style="color:var(--ink)">${fDT(e.d)}</strong>.${rt ? " " + t("We will remind you ","سنذكّرك ") + rt + "." : ""}</p></div>
+ <div class="sp"></div><div class="btns"><button class="btn p" onclick="seeInCal('${e.id}')">${ic("cal",20)} ${t("See it in my calendar","اعرضه في تقويمي")}</button>
+ <button class="btn" onclick="undoSaved()"${co(6)}>${ic("undo",20)} ${t("Undo","تراجع")}</button></div></main>`; };
+/* calendar */
+V.cal = () => { const m = S.calM || new Date(TODAY.getFullYear(), TODAY.getMonth(), 1); S.calM = m; const sel = S.calSel || TODAY;
+ const first = new Date(m), days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), xs = mine();
+ const wk = [0,1,2,3,4,5,6].map(i => new Intl.DateTimeFormat(loc(), {weekday:"narrow"}).format(new Date(2026, 10, 1 + i)));
+ let g = wk.map(w => `<span class="wd" aria-hidden="true">${w}</span>`).join("") + "<span></span>".repeat(first.getDay());
+ for (let d = 1; d <= days; d++) { const dd = new Date(m.getFullYear(), m.getMonth(), d), its = xs.filter(e => sameDay(e.d, dd));
+  g += `<button onclick="S.calSel=new Date(${m.getFullYear()},${m.getMonth()},${d});draw()" aria-pressed="${sameDay(dd, sel)}" class="${sameDay(dd, TODAY) ? "today" : ""}" aria-label="${fD(dd, true)}${its.length ? ", " + N(its.length) + " " + t(its.length > 1 ? "items" : "item","موعد") : ""}">${N(d)}${its.length ? `<span class="dots" aria-hidden="true">${its.slice(0, 3).map(e => `<i class="k-${e.k}"></i>`).join("")}</span>` : ""}</button>`; }
+ const list = xs.filter(e => sameDay(e.d, sel));
+ return `<main><h1>${t("Calendar","التقويم")}</h1>
+ <div class="mh"><button class="ib" onclick="shiftM(-1)" aria-label="${t("Previous month","الشهر السابق")}">${ic("back",20,"flip")}</button><b aria-live="polite">${new Intl.DateTimeFormat(loc(), {month:"long", year:"numeric"}).format(m)}</b><button class="ib" onclick="shiftM(1)" aria-label="${t("Next month","الشهر التالي")}">${ic("chev",20,"flip")}</button></div>
+ <div class="cal">${g}</div>
+ <p class="sm mut" style="margin-top:8px">${t("Dots: one per exam, quiz or deadline. The list below names each one.","النقاط: نقطة لكل اختبار أو تسليم، والقائمة تحت توضّح كل واحد.")}</p>
+ <h2 data-say>${fD(sel, true)}</h2>${list.length ? list.map(e => itemCard(e)).join("") : `<p class="mut">${t("Nothing on this day.","لا يوجد شيء في هذا اليوم.")}</p>`}</main>`; };
+function sameDay(a, b){ return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+function shiftM(n){ const m = S.calM; S.calM = new Date(m.getFullYear(), m.getMonth() + n, 1); draw(); }
+/* alerts */
+V.alerts = () => { const xs = myAlerts().sort((a, b) => b.at - a.at); const sw = [["exam",t("Exam reminders","تذكير الاختبارات")],["due",t("Deadline reminders","تذكير التسليمات")],["chg",t("Date-change alerts","تنبيه تغيير المواعيد")]];
+ return `<main><h1>${t("Alerts","التنبيهات")}</h1>
+ ${xs.length ? xs.map(a => { const e = ex(a.exam), n = !S.seen[a.id]; return `<button class="card${n ? " alertc" : ""}" onclick="openExam('${e.id}')"><span class="bd"><span class="chip ${n ? "chg" : ""}">${n ? t("New change","تغيير جديد") : t("Seen","تمت المشاهدة")}</span><b style="margin-top:6px">${cd(e.c)} ${esc(L(e.n))}</b><small>${t("Was","كان")} ${fDT(a.fr.d)} → ${t("now","الآن")} ${fDT(a.to.d)}</small><small>${ago(a.at)}</small></span>${ic("chev",20,"flip")}</button>`; }).join("") : `<p class="box mut">${t("No alerts yet.","لا توجد تنبيهات بعد.")}</p>`}
+ <h2 id="ash">${t("Alert settings","إعدادات التنبيهات")}</h2><div role="group" aria-labelledby="ash">${sw.map(x => `<button class="sw" role="switch" aria-checked="${S.notif[x[0]]}" onclick="S.notif.${x[0]}=!S.notif.${x[0]};draw();announce(S.notif.${x[0]}?'${t("On","يعمل")}':'${t("Off","متوقف")}')"><span>${x[1]}</span><span class="st" aria-hidden="true">${S.notif[x[0]] ? t("On","يعمل") : t("Off","متوقف")}<span class="tg" aria-hidden="true"></span></span></button>`).join("")}</div>
+ <div class="btns"><button class="btn" onclick="act(t('Test alert: this is how a change will reach you.','تنبيه تجريبي: هكذا يصلك أي تغيير.'))">${ic("bell",20)} ${t("Send me a test alert","أرسل لي تنبيهًا تجريبيًا")}</button></div></main>`; };
+/* more */
+V.more = () => { const p = progOf(S.prog);
+ return `<main><h1>${t("More","المزيد")}</h1>
+ ${S.role === "student" ? `<h2>${t("My program","برنامجي")}</h2><button class="card" onclick="go('program')"><span class="bd"><b>${esc(L(p.n))}</b><small>${t("Year","السنة")} ${N(S.year)} · ${semName(S.sem)}</small></span><span class="chip">${t("Change","تغيير")}</span></button>` : ""}
+ <h2>${t("Display","العرض")}</h2><button class="card" onclick="openSheet()" aria-haspopup="dialog"><span class="mark" aria-hidden="true">${ic("sun",20)}</span><span class="bd"><b>${t("Brightness, theme and text size","السطوع والمظهر وحجم النص")}</b><small>${N(S.bright)}% · ${themeName(S.theme)} · ${S.big ? t("Large text","نص كبير") : t("Normal text","نص عادي")}</small></span>${ic("chev",20,"flip")}</button>
+ <h2>${t("Voice and language","الصوت واللغة")}</h2>
+ <button class="sw" role="switch" aria-checked="${S.voice}" onclick="toggleVoice()"><span>${t("Voice guide (reads every screen)","الدليل الصوتي (يقرأ كل شاشة)")}</span><span class="st" aria-hidden="true">${S.voice ? t("On","يعمل") : t("Off","متوقف")}<span class="tg" aria-hidden="true"></span></span></button>
+ <div class="lbl" style="margin-top:14px" id="lgl">${t("Language","اللغة")}</div><div class="seg full" role="radiogroup" aria-labelledby="lgl"><button role="radio" lang="ar" aria-checked="${S.lang === "ar"}" onclick="setLang('ar')">العربية</button><button role="radio" lang="en" aria-checked="${S.lang === "en"}" onclick="setLang('en')">English</button></div>
+ <div class="lbl" style="margin-top:14px" id="dtl">${t("Dates","التاريخ")}</div><div class="seg full" role="radiogroup" aria-labelledby="dtl"><button role="radio" aria-checked="${!S.hijri}" onclick="setHijri(false)">${t("Gregorian","ميلادي")}</button><button role="radio" aria-checked="${S.hijri}" onclick="setHijri(true)">${t("Hijri","هجري")}</button></div>
+ <h2>${t("University","الجامعة")}</h2>
+ <a class="card" href="${esc(S.tg)}" target="_blank" rel="noopener" onclick="openTG()"${co(12)}><span class="mark" aria-hidden="true">${ic("plane",20)}</span><span class="bd"><b>${t("UPM Telegram channel","قناة الجامعة في تيليجرام")}</b><small dir="ltr" style="text-align:start">${esc(S.tg.replace(/^https?:\/\//, ""))}</small></span>${ic("chev",20,"flip")}</a>
+ <button class="card" onclick="S.browse={col:null,prog:null,yr:1};go('browse')"><span class="mark" aria-hidden="true">${ic("grid",20)}</span><span class="bd"><b>${t("All colleges and majors","كل الكليات والتخصصات")}</b><small>${N(COL.length)} ${t("colleges","كليات")} · ${N(PROG.length)} ${t("majors","تخصصًا")}</small></span>${ic("chev",20,"flip")}</button>
+ <h2>${t("Feedback","التقييم والاقتراحات")}</h2>
+ <button class="card" onclick="openFeedback()"><span class="mark" aria-hidden="true">${ic("star",20)}</span><span class="bd"><b>${t("Rate the app or share an idea","قيّم التطبيق أو شاركنا فكرة")}</b><small>${fbMine().length ? pl(fbMine().length, "message sent from this account", "messages sent from this account", "رسائل أرسلتها") : t("Goes to the IT team","تصل إلى فريق تقنية المعلومات")}</small></span>${ic("chev",20,"flip")}</button>
+ <h2>${t("App","التطبيق")}</h2>
+ <button class="card" onclick="go('install')"${co(13)}><span class="mark" aria-hidden="true">${ic("phone",20)}</span><span class="bd"><b>${t("Install on Android or iPhone","ثبّت على أندرويد أو آيفون")}</b><small>${t("Same app on both, from one link","نفس التطبيق على الاثنين من رابط واحد")}</small></span>${ic("chev",20,"flip")}</button>
+ ${S.role === "student" ? `<h2>${t("Smart features","الميزات الذكية")}</h2>
+ <button class="sw" role="switch" aria-checked="${S.sort === "foryou"}" onclick="setSort(S.sort === 'foryou' ? 'date' : 'foryou')"><span>${t("Smart order on Home","الترتيب الذكي في الرئيسية")}</span><span class="st" aria-hidden="true">${S.sort === "foryou" ? t("On","يعمل") : t("Off","متوقف")}<span class="tg" aria-hidden="true"></span></span></button>
+ <button class="card" onclick="resetLearning()"><span class="mark" aria-hidden="true">${ic("reset",20)}</span><span class="bd"><b>${t("Forget what I opened","انسَ ما فتحته")}</b><small>${t("The smart order starts learning again","يبدأ الترتيب الذكي التعلّم من جديد")}</small></span></button>
+ <h2>${t("Test sessions (team only)","جلسات الاختبار (للفريق فقط)")}</h2>
+ <div class="two"><button class="btn" onclick="nextParticipant('ar')">${ic("reset",18)} ${t("Reset · Arabic","إعادة · عربي")}</button><button class="btn" onclick="nextParticipant('en')">${ic("reset",18)} ${t("Reset · English","إعادة · English")}</button></div>
+ <p class="note">${t("Starts again from Home for the next participant: Artificial Intelligence, Year 1, First semester; the change is unread, nothing is learned, all settings back to normal.","يبدأ من الرئيسية للمشارك التالي: الذكاء الاصطناعي، السنة ١، الفصل الأول؛ التغيير غير مقروء، لا شيء متعلَّم، وكل الإعدادات افتراضية.")}</p>` : ""}
+ <p class="note">${t("myCalendar 3.0 (hi-fi, M3) · Prototype for AI 418, team UxDeVo. Exam data is sample data.","تقويمي ٣٫٠ (عالي الدقة، M3) · نموذج أولي لمقرر AI 418، فريق UxDeVo. بيانات الاختبارات تجريبية.")}</p>
+ <div class="btns"><button class="btn" onclick="signOut()">${ic("out",20,"flip")} ${t("Sign out","تسجيل الخروج")}</button></div></main>`; };
+/* program chooser */
+V.program = () => { const sel = S.pdraft || (S.pdraft = {prog:S.prog, year:S.year, sem:S.sem});
+ return `<main><h1>${t("My program","برنامجي")}</h1><p class="mut sm">${t("Pick your major, year and semester. Your courses update to match.","اختر تخصصك وسنتك وفصلك، وتتحدث مقرراتك تلقائيًا.")}</p>
+ <label class="field"><span>${t("Major","التخصص")}</span><select class="inp" onchange="S.pdraft.prog=this.value">${COL.map(c => `<optgroup label="${esc(L(c.n))}">${PROG.filter(p => p.col === c.id).map(p => `<option value="${p.id}"${sel.prog === p.id ? " selected" : ""}>${esc(L(p.n))}${p.plan.length ? "" : t(" (plan not published)"," (الخطة غير منشورة)")}</option>`).join("")}</optgroup>`).join("")}</select></label>
+ <div class="lbl" style="margin-top:14px" id="yl">${t("Year","السنة الدراسية")}</div><div class="seg full" role="radiogroup" aria-labelledby="yl">${[1,2,3,4].map(y => `<button role="radio" aria-checked="${sel.year === y}" onclick="S.pdraft.year=${y};draw()">${t("Year","السنة")} ${N(y)}</button>`).join("")}</div>
+ <div class="lbl" style="margin-top:14px" id="sl">${t("Semester","الفصل")}</div><div class="seg full" role="radiogroup" aria-labelledby="sl">${[1,2].map(s => `<button role="radio" aria-checked="${sel.sem === s}" onclick="S.pdraft.sem=${s};draw()">${s === 1 ? t("First","الأول") : t("Second","الثاني")}</button>`).join("")}</div>
+ <div class="sp"></div><div class="btns"><button class="btn p" onclick="saveProgram()">${t("Save","حفظ")}</button><button class="btn" onclick="S.pdraft=null;back()">${t("Cancel","إلغاء")}</button></div></main>`; };
+function saveProgram(){ const d = S.pdraft, p = progOf(d.prog), old = {prog:S.prog, year:S.year, sem:S.sem, my:S.my.slice()};
+ S.prog = d.prog; S.year = d.year; S.sem = d.sem; S.pdraft = null;
+ if (p.plan.length) S.my = semCourses(p, d.year, d.sem); ensureSample();
+ back(); act(t("Program saved. My courses updated.","تم حفظ البرنامج وتحديث مقرراتي."), () => Object.assign(S, old)); }
+/* browse all colleges and majors */
+V.browse = () => { const b = S.browse;
+ if (!b.col) return `<main><h1>${t("Colleges and majors","الكليات والتخصصات")}</h1><p class="mut sm" data-say>${N(COL.length)} ${t("colleges","كليات")} · ${N(PROG.length)} ${t("majors","تخصصًا")} · ${N(Object.keys(CRS).length)} ${t("courses","مقررًا")}</p>${COL.map(c => `<button class="card" onclick="S.browse.col='${c.id}';go('browse',{push:true})"><span class="bd"><b>${esc(L(c.n))}</b><small>${N(PROG.filter(p => p.col === c.id).length)} ${t("majors","تخصصات")}</small></span>${ic("chev",20,"flip")}</button>`).join("")}<p class="note">${t("Source: study plans on upm.edu.sa, read on 4 Nov 2026.","المصدر: الخطط الدراسية في موقع الجامعة، بتاريخ ٤ نوفمبر ٢٠٢٦.")}</p></main>`;
+ if (!b.prog) { const c = colOf(b.col); return `<main><h1>${esc(L(c.n))}</h1>${PROG.filter(p => p.col === c.id).map(p => `<button class="card" onclick="S.browse.prog='${p.id}';S.browse.yr=1;go('browse',{push:true})"><span class="bd"><b>${esc(L(p.n))}</b><small>${p.plan.length ? N(p.plan.length) + " " + t("courses in the plan","مقررًا في الخطة") + (p.cr ? " · " + N(p.cr) + " " + t("credit hours","ساعة معتمدة") : "") : t("Study plan not published yet","الخطة لم تُنشر بعد")}</small></span>${ic("chev",20,"flip")}</button>`).join("")}</main>`; }
+ const p = progOf(b.prog); if (!p.plan.length) return `<main><h1>${esc(L(p.n))}</h1><p class="box">${t("This study plan is not on the university website yet. IT can import it from the Catalog screen when the department sends it.","هذه الخطة غير موجودة في موقع الجامعة حتى الآن. تقدر تقنية المعلومات تستوردها من شاشة الدليل عندما يرسلها القسم.")}</p></main>`;
+ const yrs = [...new Set(p.plan.map(c => c.y))];
+ return `<main><h1>${esc(L(p.n))}</h1><p class="mut sm">${p.cr ? N(p.cr) + " " + t("credit hours","ساعة معتمدة") + " · " : ""}${N(p.plan.length)} ${t("courses","مقررًا")}</p>
+ <div class="yrs" role="group" aria-label="${t("Year","السنة")}">${yrs.map(y => `<button aria-pressed="${b.yr === y}" onclick="S.browse.yr=${y};draw()">${t("Year","السنة")} ${N(y)}</button>`).join("")}</div>
+ ${[1,2,3].map(s => { const cs = p.plan.filter(c => c.y === b.yr && c.s === s); if (!cs.length) return ""; return `<h2>${[t("Semester 1","الفصل الأول"), t("Semester 2","الفصل الثاني"), t("Summer","الصيفي")][s - 1]}</h2>` + cs.map(c => CRS[c.code] ? `<button class="crs" onclick="openCourse('${c.code}')"><span class="bd"><b>${cd(c.code)}</b> ${ctitle(c.code)}<small>${c.cr ? pl(c.cr,"credit","credits","ساعات") : ""}</small></span>${ic("chev",18,"flip")}</button>` : `<div class="crs" style="cursor:default"><span class="bd"><b>${cd(c.code)}</b> <span lang="en">${esc(c.title)}</span><small>${c.cr ? N(c.cr) + " " + t("credits","ساعات") + " · " : ""}${t("elective slot","مقرر اختياري")}</small></span></div>`).join(""); }).join("")}
+ <p class="note">${t("Source","المصدر")}: <span dir="ltr">${esc(p.src.replace("https://", ""))}</span></p></main>`; };
+/* install */
+let INST = null; window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); INST = e; if (S.view === "install") draw(); });
+V.install = () => `<main><h1>${t("Install myCalendar","ثبّت تقويمي")}</h1><p class="mut" data-say>${t("One app for Android and iPhone. No app store: install it from this link and it opens full screen like any app.","تطبيق واحد لأندرويد وآيفون. بدون متجر: ثبّته من هذا الرابط ويفتح بملء الشاشة مثل أي تطبيق.")}</p>
+ <h2>${t("Android (Chrome)","أندرويد (كروم)")}</h2><ol class="sm" style="padding-inline-start:20px;margin:0"><li>${t("Open the link in Chrome.","افتح الرابط في كروم.")}</li><li>${t("Tap the menu (three dots).","اضغط القائمة (النقاط الثلاث).")}</li><li>${t("Tap “Install app” or “Add to Home screen”.","اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».")}</li></ol>
+ ${INST ? `<div class="btns"><button class="btn p" onclick="INST.prompt();INST=null">${ic("dl",20)} ${t("Install now","ثبّت الآن")}</button></div>` : ""}
+ <h2>${t("iPhone (Safari)","آيفون (سفاري)")}</h2><ol class="sm" style="padding-inline-start:20px;margin:0"><li>${t("Open the link in Safari.","افتح الرابط في سفاري.")}</li><li>${t("Tap Share (the square with an arrow).","اضغط مشاركة (المربع والسهم).")}</li><li>${t("Tap “Add to Home Screen”, then Add.","اضغط «إضافة إلى الشاشة الرئيسية» ثم إضافة.")}</li></ol>
+ <p class="note">${t("After you install it, dates you have already opened stay readable with no internet.","بعد التثبيت، المواعيد التي فتحتها تبقى ظاهرة حتى بدون إنترنت.")}</p></main>`;
+/* ---------- instructor ---------- */
+const MYC = "MATH 101";
+V.ihome = () => { const xs = E.filter(e => e.c === MYC).sort((a, b) => a.d - b.d);
+ return `<main><h1>${t("My courses","مقرراتي")}</h1><p class="mut sm">${t("Signed in as course instructor (demo)","مسجّل كأستاذ مقرر (تجريبي)")}</p>
+ <div class="box"><b>${cd(MYC)} ${ctitle(MYC)}</b><p class="sm mut">${t("Section L01 · students in the section get your changes at once","الشعبة L01 · طلاب الشعبة يصلهم أي تغيير فورًا")}</p></div>
+ <h2>${t("Exams and deadlines","الاختبارات والتسليمات")}</h2>
+ ${xs.map(e => `<button class="card" onclick="startEdit('${e.id}')"><span class="dt"><span>${new Intl.DateTimeFormat(loc(), {weekday:"short"}).format(e.d)}</span><strong>${new Intl.DateTimeFormat(loc(), {day:"numeric"}).format(e.d)}</strong></span><span class="bd"><b>${esc(L(e.n))}</b><small>${fT(e.d)}${e.ch.length ? " · " + chShort(e.c, e.ch) : ""}</small></span><span class="chip">${ic("edit",14)} ${t("Edit","تعديل")}</span></button>`).join("")}
+ <div class="btns"><button class="btn" onclick="go('iimport',{push:true})">${ic("up",20)} ${t("Import dates from the course outline","استيراد المواعيد من خطة المقرر")}</button></div></main>`; };
+function isoD(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function startEdit(id){ const e = ex(id); S.edit = {id, date:isoD(e.d), time:String(e.d.getHours()).padStart(2, "0") + ":" + String(e.d.getMinutes()).padStart(2, "0"), ch:e.ch.slice(), note:""}; S.editErr = null; go("iedit", {push:true}); }
+V.iedit = () => { const d = S.edit, e = ex(d.id), n = (CH[e.c] || []).length;
+ return `<main><h1>${t("Edit","تعديل")}: ${esc(L(e.n))}</h1><p class="mut">${cd(e.c)} · ${t("now on","الآن في")} ${fDT(e.d)}</p>
+ <label class="field"><span>${t("Date","التاريخ")}</span><input class="inp" type="date" value="${d.date}" onchange="S.edit.date=this.value" ${S.editErr === "date" ? 'aria-invalid="true" aria-describedby="eerr"' : ""}></label>
+ <label class="field"><span>${t("Start time","وقت البداية")}</span><input class="inp" type="time" value="${d.time}" onchange="S.edit.time=this.value"></label>
+ <fieldset style="border:0;padding:0;margin:16px 0 0"><legend class="lbl">${t("Chapters in this exam","الفصول في هذا الاختبار")}</legend>${Array.from({length:n}, (_, i) => `<label class="chk"><input type="checkbox" ${d.ch.includes(i + 1) ? "checked" : ""} onchange="togCh(${i + 1},this.checked)"> ${chName(e.c, i + 1)}</label>`).join("")}</fieldset>
+ ${S.editErr ? `<div class="err" id="eerr" role="alert">${ic("alert",18)}<span>${S.editErr === "date" ? t("Pick a date from today on. Students cannot sit an exam in the past.","اختر تاريخًا من اليوم وبعده. لا يمكن عقد اختبار في الماضي.") : t("Tick at least one chapter so students know what to study.","حدّد فصلًا واحدًا على الأقل ليعرف الطلاب ماذا يذاكرون.")}</span></div>` : ""}
+ <label class="field"><span>${t("Note to students (optional)","ملاحظة للطلاب (اختياري)")}</span><input class="inp" value="${esc(d.note)}" oninput="S.edit.note=this.value"></label>
+ <div class="sp"></div><div class="btns"><button class="btn p" onclick="reviewEdit()">${t("Review and publish","راجع وانشر")}</button><button class="btn" onclick="back()">${t("Cancel","إلغاء")}</button></div></main>`; };
+function togCh(i, on){ const c = S.edit.ch; if (on && !c.includes(i)) c.push(i); if (!on) S.edit.ch = c.filter(x => x !== i); S.edit.ch.sort((a, b) => a - b); }
+function editDate(){ const d = S.edit, p = d.date.split("-"), tm = d.time.split(":"); return new Date(+p[0], +p[1] - 1, +p[2], +tm[0], +tm[1]); }
+function reviewEdit(){ const nd = editDate(); if (isNaN(nd) || nd < TODAY) { S.editErr = "date"; draw(); announce(t("Pick a date from today on.","اختر تاريخًا من اليوم وبعده.")); return; } if (!S.edit.ch.length) { S.editErr = "ch"; draw(); announce(t("Tick at least one chapter.","حدّد فصلًا واحدًا على الأقل.")); return; } S.editErr = null; draw(); S.sheetConf = true; drawConf(); }
+function drawConf(){ const b = $("#sheetbox"); if (!S.sheetConf) { b.innerHTML = ""; return; } const e = ex(S.edit.id), nd = editDate(), wk = nd.getDay() === 5 || nd.getDay() === 6;
+ b.innerHTML = `<div class="scrim"><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="cfh" aria-describedby="cfd" dir="${S.lang === "ar" ? "rtl" : "ltr"}" lang="${S.lang}"><h2 id="cfh">${t("Publish this change?","نشر هذا التغيير؟")}</h2>
+ <div id="cfd"><p>${esc(L(e.n))}, ${cd(e.c)}</p><div class="wn" style="margin-top:8px"><span class="k">${t("Was","كان")}</span><span class="was">${fDT(e.d)}</span><span class="k">${t("Now","الآن")}</span><span class="now">${fDT(nd)}</span></div><p class="sm" style="margin-top:8px">${chShort(e.c, S.edit.ch)}</p>
+ ${wk ? `<div class="err">${ic("alert",18)}<span>${t("This is a Friday or Saturday. Check the date before you publish.","هذا يوم جمعة أو سبت. تأكد من التاريخ قبل النشر.")}</span></div>` : ""}
+ <p class="note">${t("Every student in Section L01 gets an alert at once.","كل طلاب الشعبة L01 يصلهم تنبيه فورًا.")}</p></div>
+ <div class="btns"><button class="btn p" onclick="publish()">${t("Publish to students","انشر للطلاب")}</button><button class="btn" onclick="S.sheetConf=false;drawConf()">${t("Go back and edit","ارجع وعدّل")}</button></div></div></div>`; b.querySelector(".btn.p").focus(); }
+function publish(){ const e = ex(S.edit.id), nd = editDate(), before = {d:e.d, ch:e.ch.slice(), upd:e.upd, was:e.was}, al = {id:"a" + Date.now(), exam:e.id, at:nowD(), fr:{d:e.d, ch:e.ch.slice()}, to:{d:nd, ch:S.edit.ch.slice()}};
+ e.d = nd; e.ch = S.edit.ch.slice(); e.upd = nowD(); S.alerts.forEach(a => { if (a.exam === e.id) S.seen[a.id] = true; }); S.alerts.push(al); S.published = {al:al.id, e:e.id, before};
+ S.sheetConf = false; drawConf(); go("idone"); }
+function unpublish(){ const p = S.published, e = ex(p.e); Object.assign(e, p.before); S.alerts = S.alerts.filter(a => a.id !== p.al); S.alerts.forEach(a => { if (a.exam === e.id && a.id === "a1") delete S.seen[a.id]; }); S.published = null; S.hist = []; S.view = "ihome"; S.nav = true; draw(); announce(t("Change taken back. Students see the old date again.","تم سحب التغيير. يرى الطلاب الموعد القديم.")); }
+V.idone = () => { const e = ex(S.published ? S.published.e : "e1");
+ return `<main><div class="okc">${ic("check",44)}</div><div class="c"><h1>${t("Change published","تم نشر التغيير")}</h1><p class="mut" data-say>${t("Students in","طلاب")} ${cd(e.c)} ${t("now see","يرون الآن")} ${esc(L(e.n))}: <strong style="color:var(--ink)">${fDT(e.d)}</strong>, ${chShort(e.c, e.ch)}.</p></div>
+ <div class="sp"></div><div class="btns"><button class="btn p" onclick="S.hist=[];go('ihome')">${t("Back to my courses","رجوع إلى مقرراتي")}</button>${S.published ? `<button class="btn" onclick="unpublish()">${ic("undo",20)} ${t("Undo — take the change back","تراجع — اسحب التغيير")}</button>` : ""}</div></main>`; };
+V.iimport = () => { const st = S.imp;
+ if (st === 0) return `<main><h1>${t("Import dates from the course outline","استيراد المواعيد من خطة المقرر")}</h1><p class="mut" data-say>${t("Choose the outline file. We read the exam and deadline dates, and you check them before students see anything.","اختر ملف خطة المقرر. نقرأ مواعيد الاختبارات والتسليمات، وتراجعها قبل أن يراها الطلاب.")}</p>
+ <label class="btn" style="margin-top:16px;border-style:dashed;min-height:110px;flex-direction:column">${ic("up",26)}<span>${t("Choose an outline file (PDF or Word)","اختر ملف الخطة (PDF أو Word)")}</span><input type="file" accept=".pdf,.doc,.docx" class="sr" onchange="S.impFile=this.files[0]?this.files[0].name:'MATH101-Outline.pdf';S.imp=1;draw();setTimeout(()=>{S.imp=2;draw()},1200)"></label>
+ <div class="btns"><button class="btn" onclick="S.impFile='MATH101-Outline.pdf';S.imp=1;draw();setTimeout(()=>{S.imp=2;draw()},1200)">${t("Use the sample outline","استخدم الخطة التجريبية")}</button></div></main>`;
+ if (st === 1) return `<main class="c"><div class="spin" aria-hidden="true"></div><h1 role="status">${t("Reading the outline…","نقرأ الخطة…")}</h1><p class="mut" dir="ltr">${esc(S.impFile || "")}</p></main>`;
+ const found = [["Final exam","الاختبار النهائي",day(40,9,0),"exam"],["Quiz 3","الاختبار القصير ٣",day(26,10,0),"quiz"],["Homework 4 due","تسليم الواجب ٤",day(22,23,59,false),"due"]];
+ S.found = found; found.forEach((f, i) => { if (S.pick[i] === undefined) S.pick[i] = true; });
+ return `<main><h1>${t("We found 3 dates","وجدنا ٣ مواعيد")}</h1><p class="mut">${t("Untick any date that is wrong. Nothing is sent until you publish.","أزل أي موعد غير صحيح. لا يُرسل شيء حتى تنشر.")}</p>
+ ${found.map((f, i) => `<label class="chk"><input type="checkbox" ${S.pick[i] ? "checked" : ""} onchange="S.pick[${i}]=this.checked"> <span><b>${t(f[0], f[1])}</b><br><small class="mut">${fDT(f[2])}</small></span></label>`).join("")}
+ <div class="sp"></div><div class="btns"><button class="btn p" onclick="pubImport()">${t("Publish to students","انشر للطلاب")}</button><button class="btn" onclick="S.imp=0;draw()">${t("Choose another file","اختر ملفًا آخر")}</button></div></main>`; };
+function pubImport(){ const add = S.found.map((f, i) => S.pick[i] ? {id:"i" + i + Date.now(), c:MYC, k:f[3], n:[f[0], f[1]], d:f[2], ch:[], upd:nowD()} : null).filter(Boolean);
+ add.forEach(x => { E.push(x); S.rem[x.id] = {d1:true, h2:true, m10:false}; }); S.imp = 0; S.pick = {}; S.hist = []; go("ihome");
+ act(N(add.length) + " " + t("dates published to students","مواعيد نُشرت للطلاب"), () => { E = E.filter(e => !add.includes(e)); }); }
+/* ---------- IT ---------- */
+V.ahome = () => { const plans = PROG.filter(p => p.plan.length).length; let swOK = false; try { swOK = !!(navigator.serviceWorker && navigator.serviceWorker.controller); } catch (e) {}
+ return `<main><h1>${t("IT dashboard","لوحة تقنية المعلومات")}</h1><p class="mut sm">${t("Signed in as IT Services (demo)","مسجّل كتقنية المعلومات (تجريبي)")}</p>
+ <div class="tiles"><div class="tile"><strong>${N(COL.length)}</strong><span>${t("Colleges","الكليات")}</span></div><div class="tile"><strong>${N(PROG.length)}</strong><span>${t("Majors","التخصصات")}</span></div><div class="tile"><strong>${S.lang === "ar" ? N(plans) + " من " + N(PROG.length) : plans + " of " + PROG.length}</strong><span>${t("Study plans loaded","الخطط المحمّلة")}</span></div><div class="tile"><strong>${N(Object.keys(CRS).length)}</strong><span>${t("Courses","المقررات")}</span></div></div>
+ <h2>${t("UPM Telegram channel link","رابط قناة الجامعة في تيليجرام")}</h2>
+ <label class="field" style="margin-top:0"><span class="sr">${t("Channel link","رابط القناة")}</span><input id="tgi" class="inp" dir="ltr" value="${esc(S.tg)}" ${S.tgErr ? 'aria-invalid="true" aria-describedby="tgerr"' : ""}></label>
+ ${S.tgErr ? `<div class="err" id="tgerr" role="alert">${ic("alert",18)}<span>${t("A Telegram link starts with https://t.me/","رابط تيليجرام يبدأ بـ https://t.me/")}</span></div>` : ""}
+ <div class="btns" style="margin-top:10px"><button class="btn" onclick="saveTG()">${t("Save link","احفظ الرابط")}</button></div>
+ <h2>${t("App for Android and iPhone","التطبيق لأندرويد وآيفون")}</h2>
+ <div class="box sm"><div class="row"><span>${t("Install file (web app manifest)","ملف التثبيت (manifest)")}</span><span class="chip ok">${t("Ready","جاهز")}</span></div><div class="row" style="margin-top:8px"><span>${t("Offline support (service worker)","العمل بدون إنترنت")}</span><span class="chip ${swOK ? "ok" : ""}">${swOK ? t("Running","يعمل") : t("Starts after install","يبدأ بعد التثبيت")}</span></div></div>
+ <h2>${t("Change alerts","تنبيهات التغيير")}</h2><p class="sm">${N(S.alerts.length)} ${t("changes sent so far","تغييرات أُرسلت حتى الآن")}</p>
+ <h2>${t("User feedback","تقييمات المستخدمين واقتراحاتهم")}</h2>
+ <button class="card" onclick="S.fbf='all';go('fball',{push:true})"><span class="mark" aria-hidden="true">${ic("msg",20)}</span><span class="bd"><b>${S.fb.length ? pl(S.fb.length, "message", "messages", "رسائل") + " · " + fbOpen() + " " + t("not handled","لم تُعالج") : t("No feedback yet","لا توجد تقييمات بعد")}</b><small>${S.fb.some(f => f.r) ? t("Average rating","متوسط التقييم") + " " + fbAvg(S.fb) + " " + t("of 5","من ٥") : t("From students, instructors and IT staff","من الطلاب والأساتذة وتقنية المعلومات")}</small></span>${ic("chev",20,"flip")}</button></main>`; };
+/* ---------- Feedback: every user can rate the app or send an idea; IT reads them all ---------- */
+const FB_TYPES = [["idea",["Idea","اقتراح"]],["problem",["Problem","مشكلة"]],["praise",["Praise","إشادة"]]];
+const FB_RATE = [null,["Very poor","سيئ جدًا"],["Poor","سيئ"],["OK","مقبول"],["Good","جيد"],["Excellent","ممتاز"]];
+const FB_ROLE = {student:["Student","طالب"], instructor:["Instructor","أستاذ المقرر"], it:["IT staff","تقنية المعلومات"]};
+function fbAreas(){ const r = S.role;
+ const a = r === "instructor" ? [["ihome",["My courses","مقرراتي"]],["iedit",["Editing an exam","تعديل اختبار"]],["iimport",["Import","استيراد"]]]
+  : r === "it" ? [["ahome",["Dashboard","اللوحة"]],["acat",["Catalog","الدليل"]],["ausers",["Accounts","الحسابات"]]]
+  : [["home",["Home","الرئيسية"]],["courses",["Courses and search","المقررات والبحث"]],["ask",["Ask myCalendar (voice)","اسأل تقويمي (الصوت)"]],["exam",["Exam details","تفاصيل الاختبار"]],["cal",["Calendar","التقويم"]],["alerts",["Alerts","التنبيهات"]]];
+ return a.concat([["all",["The whole app","التطبيق كله"]]]); }
+function fbMine(){ return S.fb.filter(f => f.role === S.role); }
+function fbOpen(){ return N(S.fb.filter(f => !f.done).length); }
+function fbAvg(xs){ const r = xs.filter(f => f.r); if (!r.length) return "—"; const v = r.reduce((s, f) => s + f.r, 0) / r.length; return S.lang === "ar" ? N(v.toFixed(1)).replace(".", "٫") : v.toFixed(1); }
+function starSvg(on){ return `<svg viewBox="0 0 24 24" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${IC.star}"/></svg>`; }
+function starsTxt(r){ return `<span class="srate" role="img" aria-label="${t(r + " of 5 stars", N(r) + " من ٥ نجوم")}">${[1,2,3,4,5].map(i => starSvg(i <= r)).join("")}</span>`; }
+function openFeedback(){ S.fbd = {r:0, type:"idea", area:"all", txt:""}; S.fbErr = false; S.fbSent = null; go("feedback", {push:true}); }
+function fbRate(n){ S.fbd.r = S.fbd.r === n ? 0 : n; S.fbErr = false; draw(); const b = $("#st" + (S.fbd.r || n)); if (b) b.focus(); announce(S.fbd.r ? t(n + " of 5 stars, " + FB_RATE[n][0], N(n) + " من ٥ نجوم، " + FB_RATE[n][1]) : t("Rating cleared","تم مسح التقييم")); }
+function fbKey(ev){ const k = ev.key, d = S.lang === "ar" ? -1 : 1; let n = S.fbd.r || 0;
+ if (k === "ArrowRight") n += d; else if (k === "ArrowLeft") n -= d; else return; ev.preventDefault(); n = Math.max(1, Math.min(5, n)); fbRate(n); }
+function sendFb(){ const d = S.fbd, txt = ($("#fbt") ? $("#fbt").value : d.txt).trim();
+ if (!d.r && !txt) { S.fbErr = true; draw(); const s = $("#st1"); if (s) s.focus(); announce(t("Choose a rating or write a comment.","اختر تقييمًا أو اكتب ملاحظة.")); return; }
+ const f = {id:"f" + Date.now(), role:S.role, r:d.r, type:d.type, area:d.area, txt:txt.slice(0, 500), at:Date.now(), done:false, lang:S.lang};
+ S.fb.unshift(f); saveFb(); S.fbSent = f.id; S.fbd = {r:0, type:"idea", area:"all", txt:""}; S.fbErr = false; draw(); window.scrollTo(0, 0);
+ act(t("Thank you. Your feedback was sent to the IT team.","شكرًا لك. وصل تقييمك إلى فريق تقنية المعلومات."), () => { S.fb = S.fb.filter(x => x.id !== f.id); saveFb(); S.fbSent = null; S.fbd = {r:f.r, type:f.type, area:f.area, txt:f.txt}; }); }
+function delFb(id){ const i = S.fb.findIndex(x => x.id === id); if (i < 0) return; const f = S.fb[i]; S.fb.splice(i, 1); saveFb(); if (S.fbSent === id) S.fbSent = null; draw();
+ act(t("Deleted.","تم الحذف."), () => { S.fb.splice(i, 0, f); saveFb(); }); }
+function doneFb(id){ const f = S.fb.find(x => x.id === id); if (!f) return; f.done = !f.done; saveFb(); draw(); announce(f.done ? t("Marked as handled","تم وضعها كمعالجة") : t("Marked as not handled","أُعيدت كغير معالجة")); }
+function fbWhen(ms){ const d = new Date(ms); return fD(d) + " · " + fT(d); }
+function fbCard(f, admin){ const ty = FB_TYPES.find(x => x[0] === f.type), ar = fbAreasAll()[f.area];
+ return `<div class="box" style="margin-top:10px">
+ <div class="row"><span>${f.r ? starsTxt(f.r) + " " + `<b>${L(FB_RATE[f.r])}</b>` : `<span class="mut sm">${t("No rating","بدون تقييم")}</span>`}</span>${admin ? (f.done ? `<span class="chip ok">${ic("check",14)} ${t("Handled","تمت معالجتها")}</span>` : `<span class="chip chg">${t("New","جديدة")}</span>`) : ""}</div>
+ <div class="fbmeta"><span class="chip">${L(ty[1])}</span>${admin ? `<span class="chip">${L(FB_ROLE[f.role])}</span>` : ""}${ar ? `<span class="chip">${L(ar)}</span>` : ""}</div>
+ ${f.txt ? `<p class="fbtxt"><bdi>${esc(f.txt)}</bdi></p>` : ""}
+ <p class="note" style="margin-top:6px">${fbWhen(f.at)}</p>
+ <div class="row" style="margin-top:2px">${admin ? `<button class="linkbtn" onclick="doneFb('${f.id}')">${f.done ? t("Mark as not handled","أعدها كغير معالجة") : t("Mark as handled","ضعها كمعالجة")}</button>` : ""}<button class="linkbtn" onclick="delFb('${f.id}')">${t("Delete","حذف")}</button></div></div>`; }
+function fbAreasAll(){ const o = {}; ["student","instructor","it"].forEach(r => { const k = S.role; S.role = r; fbAreas().forEach(a => o[a[0]] = a[1]); S.role = k; }); return o; }
+V.feedback = () => { const d = S.fbd || (S.fbd = {r:0, type:"idea", area:"all", txt:""}), mine = fbMine(), sent = S.fbSent && S.fb.find(f => f.id === S.fbSent);
+ return `<main><h1>${t("Rate myCalendar","قيّم تقويمي")}</h1>
+ <p class="mut sm">${t("Tell us what works, what does not, and what you would add. The IT team reads every message.","قل لنا ما الذي يعمل، وما الذي لا يعمل، وما الذي تضيفه. فريق تقنية المعلومات يقرأ كل رسالة.")}</p>
+ <p class="sm" style="margin-top:6px">${t("Sending as","ترسل بصفتك")}: <span class="chip">${L(FB_ROLE[S.role] || FB_ROLE.student)}</span></p>
+ ${sent ? `<div class="box" role="status" style="border-color:var(--ok)"><b style="color:var(--ok)">${ic("check",18)} ${t("Sent. Thank you!","تم الإرسال. شكرًا لك!")}</b><p class="sm" style="margin-top:4px">${t("You can send another one below, or undo it from the message at the bottom.","تقدر ترسل غيرها تحت، أو تتراجع عنها من الرسالة في الأسفل.")}</p></div>` : ""}
+ <div class="lbl" style="margin-top:16px" id="fbrl">${t("Your rating","تقييمك")}</div>
+ <div class="stars" role="radiogroup" aria-labelledby="fbrl" onkeydown="fbKey(event)" ${S.fbErr ? 'aria-describedby="fberr"' : ""}>${[1,2,3,4,5].map(n => `<button id="st${n}" role="radio" aria-checked="${d.r === n}" tabindex="${(d.r ? d.r === n : n === 1) ? 0 : -1}" class="${n <= d.r ? "on" : ""}" aria-label="${t(n + " of 5 stars, " + FB_RATE[n][0], N(n) + " من ٥ نجوم، " + FB_RATE[n][1])}" onclick="fbRate(${n})">${starSvg(n <= d.r)}</button>`).join("")}</div>
+ <p class="sm mut" style="margin-top:6px" aria-hidden="true">${d.r ? L(FB_RATE[d.r]) : t("Tap a star. Tap it again to clear.","اضغط نجمة. اضغطها مرة ثانية للمسح.")}</p>
+ <div class="lbl" style="margin-top:14px" id="tyl">${t("What is it?","نوع الرسالة")}</div>
+ <div class="seg full" role="radiogroup" aria-labelledby="tyl">${FB_TYPES.map(x => `<button role="radio" aria-checked="${d.type === x[0]}" onclick="S.fbd.type='${x[0]}';draw()">${L(x[1])}</button>`).join("")}</div>
+ <label class="field"><span>${t("Which part of the app? (optional)","أي جزء من التطبيق؟ (اختياري)")}</span><select class="inp" onchange="S.fbd.area=this.value">${fbAreas().map(a => `<option value="${a[0]}"${d.area === a[0] ? " selected" : ""}>${L(a[1])}</option>`).join("")}</select></label>
+ <label class="field"><span>${d.type === "idea" ? t("Your idea","فكرتك") : d.type === "problem" ? t("What went wrong?","وش المشكلة؟") : t("What did you like?","وش عجبك؟")} ${t("(optional)","(اختياري)")}</span><textarea id="fbt" class="inp" maxlength="500" oninput="S.fbd.txt=this.value;S.fbErr=false;$('#fbc').textContent=(S.lang==='ar'?N(this.value.length):this.value.length)+' / '+(S.lang==='ar'?'٥٠٠':'500')" placeholder="${t("Write in Arabic or English","اكتب بالعربي أو الإنجليزي")}" ${S.fbErr ? 'aria-invalid="true" aria-describedby="fberr"' : ""}>${esc(d.txt)}</textarea></label>
+ <p class="note" id="fbc" style="margin-top:4px" aria-live="off">${N(d.txt.length)} / ${t("500","٥٠٠")}</p>
+ ${S.fbErr ? `<div class="err" id="fberr" role="alert">${ic("alert",18)}<span>${t("Choose a rating or write a comment, then send.","اختر تقييمًا أو اكتب ملاحظة، ثم أرسل.")}</span></div>` : ""}
+ <div class="btns"><button class="btn p" onclick="sendFb()">${ic("msg",20)} ${t("Send feedback","أرسل التقييم")}</button><button class="btn" onclick="S.fbd=null;S.fbErr=false;back()">${t("Cancel","إلغاء")}</button></div>
+ ${mine.length ? `<h2>${t("What you sent","ما أرسلته")}</h2>${mine.map(f => fbCard(f, false)).join("")}` : ""}
+ <p class="note">${t("Prototype: feedback is kept on this device only. In the real app it goes to the university server.","نموذج أولي: التقييمات تُحفظ في هذا الجهاز فقط. في التطبيق الحقيقي تذهب إلى خادم الجامعة.")}</p></main>`; };
+V.fball = () => { const f = S.fbf, xs = S.fb.filter(x => f === "all" || x.role === f), cnt = k => S.fb.filter(x => x.type === k).length;
+ return `<main><h1>${t("User feedback","تقييمات المستخدمين واقتراحاتهم")}</h1><p class="mut sm">${t("From students, instructors and IT staff. Newest first.","من الطلاب والأساتذة وتقنية المعلومات. الأحدث أولًا.")}</p>
+ <div class="tiles"><div class="tile"><strong>${N(S.fb.length)}</strong><span>${t("Messages","الرسائل")}</span></div><div class="tile"><strong>${fbAvg(S.fb)}</strong><span>${t("Average rating (of 5)","متوسط التقييم (من ٥)")}</span></div><div class="tile"><strong>${N(cnt("idea"))}</strong><span>${t("Ideas","اقتراحات")}</span></div><div class="tile"><strong>${N(cnt("problem"))}</strong><span>${t("Problems","مشاكل")}</span></div></div>
+ <div class="lbl" style="margin-top:16px" id="fbfl">${t("Show","عرض")}</div>
+ <div class="seg full" role="radiogroup" aria-labelledby="fbfl">${[["all",["All","الكل"]],["student",["Students","الطلاب"]],["instructor",["Instructors","الأساتذة"]],["it",["IT","التقنية"]]].map(x => `<button role="radio" aria-checked="${f === x[0]}" onclick="S.fbf='${x[0]}';draw()">${L(x[1])}</button>`).join("")}</div>
+ ${xs.length ? `<p class="sm mut" style="margin-top:10px">${t("Average for this group","المتوسط لهذه الفئة")}: ${fbAvg(xs)} ${t("of 5","من ٥")}</p>` + xs.map(x => fbCard(x, true)).join("") : `<p class="box mut">${f === "all" ? t("No feedback yet. It appears here when someone sends it from More → Rate the app.","لا توجد تقييمات بعد. تظهر هنا عندما يرسلها أحد من المزيد ← قيّم التطبيق.") : t("No feedback from this group yet.","لا توجد تقييمات من هذه الفئة بعد.")}</p>`}
+ <p class="note">${t("Prototype: shows the feedback sent on this device.","نموذج أولي: يعرض التقييمات المرسلة من هذا الجهاز.")}</p></main>`; };
+function saveTG(){ const v = $("#tgi").value.trim(), old = S.tg; if (!/^https:\/\/t\.me\/[A-Za-z0-9_+\/-]+$/.test(v)) { S.tgErr = true; draw(); $("#tgi").focus(); announce(t("A Telegram link starts with https://t.me/","رابط تيليجرام يبدأ بـ https://t.me/")); return; } S.tgErr = false; S.tg = v; draw(); act(t("Link saved for all students","تم حفظ الرابط لكل الطلاب"), () => { S.tg = old; }); }
+V.acat = () => `<main><h1>${t("Catalog","الدليل")}</h1><p class="mut sm">${t("Colleges, majors and study plans that students can search.","الكليات والتخصصات والخطط التي يبحث فيها الطلاب.")}</p>
+ ${COL.map(c => `<h2>${esc(L(c.n))}</h2>` + PROG.filter(p => p.col === c.id).map(p => `<div class="crs" style="cursor:default"><span class="bd"><b>${esc(L(p.n))}</b><small>${p.plan.length ? N(p.plan.length) + " " + t("courses","مقررًا") : t("Study plan missing","الخطة غير موجودة")}</small></span>${p.plan.length ? `<span class="chip ok">${t("Loaded","محمّلة")}</span>` : `<label class="btn sm2">${ic("up",18)} ${t("Import","استيراد")}<input type="file" accept=".csv,.txt" class="sr" onchange="importPlan('${p.id}',this.files[0])"></label>`}</div>`).join("")).join("")}
+ <p class="note">${t("Import format: one course per line — year, semester, code, title, credits.","صيغة الاستيراد: مقرر في كل سطر — السنة، الفصل، الرمز، الاسم، الساعات.")}</p></main>`;
+function importPlan(pid, f){ if (!f) return; const rd = new FileReader(); rd.onload = () => { const p = progOf(pid), rows = String(rd.result).split(/\r?\n/).map(l => l.split(/[|,;\t]/).map(s => s.trim())).filter(a => a.length >= 4 && /^\d$/.test(a[0]));
+ if (!rows.length) { act(t("No courses found. Use: year, semester, code, title, credits.","لم نجد مقررات. الصيغة: السنة، الفصل، الرمز، الاسم، الساعات.")); return; }
+ p.plan = rows.map(a => ({y:+a[0], s:+a[1], code:a[2], title:a[3], cr:+(a[4] || 0)})); p.plan.forEach(c => { if (!CRS[c.code]) CRS[c.code] = {code:c.code, title:c.title, cr:c.cr, progs:[]}; if (!CRS[c.code].progs.includes(pid)) CRS[c.code].progs.push(pid); });
+ draw(); act(N(rows.length) + " " + t("courses imported","مقررًا تم استيرادها"), () => { p.plan = []; }); }; rd.readAsText(f); }
+V.ausers = () => `<main><h1>${t("Accounts and roles","الحسابات والصلاحيات")}</h1>
+ ${S.accounts.map((a, i) => `<div class="crs" style="cursor:default"><span class="bd"><b>${esc(L(a.n))}</b><small dir="ltr" style="text-align:start">${esc(a.id)}</small></span><label><span class="sr">${t("Role","الصلاحية")}</span><select class="inp" style="min-height:44px;width:auto" onchange="setRole(${i},this.value)">${[["student",t("Student","طالب")],["instructor",t("Instructor","أستاذ")],["it",t("IT","تقنية")]].map(r => `<option value="${r[0]}"${a.role === r[0] ? " selected" : ""}>${r[1]}</option>`).join("")}</select></label></div>`).join("")}
+ <h2>${t("Add an instructor","إضافة أستاذ")}</h2>
+ <label class="field"><span>${t("Staff ID (4 digits)","رقم الموظف (٤ أرقام)")}</span><input id="nid" class="inp" dir="ltr" inputmode="numeric" ${S.addErr ? 'aria-invalid="true" aria-describedby="aerr"' : ""}></label>
+ <label class="field"><span>${t("Course code","رمز المقرر")}</span><input id="ncrs" class="inp" dir="ltr" placeholder="MATH 101"></label>
+ ${S.addErr ? `<div class="err" id="aerr" role="alert">${ic("alert",18)}<span>${S.addErr}</span></div>` : ""}
+ <div class="btns"><button class="btn p" onclick="addInstr()">${ic("plus",20)} ${t("Add instructor","أضف الأستاذ")}</button></div></main>`;
+function setRole(i, r){ const old = S.accounts[i].role; S.accounts[i].role = r; draw(); act(t("Role changed","تم تغيير الصلاحية"), () => { S.accounts[i].role = old; }); }
+function addInstr(){ const id = $("#nid").value.trim(), c = norm($("#ncrs").value); if (!/^\d{4}$/.test(id)) { S.addErr = t("A staff ID has 4 digits.","رقم الموظف ٤ أرقام."); draw(); $("#nid").focus(); return; } if (!CRS[c]) { S.addErr = t("No course with that code in the catalog.","لا يوجد مقرر بهذا الرمز في الدليل."); draw(); return; }
+ S.addErr = null; const a = {id, role:"instructor", n:[c + " instructor", "أستاذ " + c]}; S.accounts.push(a); draw(); act(t("Instructor added","تمت إضافة الأستاذ"), () => { S.accounts = S.accounts.filter(x => x !== a); }); }
+/* ---------- draw ---------- */
+function draw(){
+ const r = document.documentElement; r.lang = S.lang; r.dir = S.lang === "ar" ? "rtl" : "ltr"; applyDisplay();
+ document.title = t("myCalendar · تقويمي","تقويمي · myCalendar");
+ if (S.view !== "program") S.pdraft = S.view === "program" ? S.pdraft : null;
+ if (S.view !== "courses" && REC) vaStop(true);
+ const body = (V[S.view] || V.login)();
+ $("#app").innerHTML = header() + body + (S.view === "login" || S.view === "setup" ? "" : tabs());
+ if (S.nav) { S.nav = false; const h = $("main h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({preventScroll:true}); } window.scrollTo(0, 0); if (S.voice) setTimeout(sayScreen, 150); }
+ placeCallouts();
+}
+function placeCallouts(){ document.querySelectorAll(".co").forEach(x => x.remove()); if (!S.callouts) return; const w = $("#wrap"), wr = w.getBoundingClientRect(), ar = S.lang === "ar"; const seen = {};
+ document.querySelectorAll("#app [data-co]").forEach(el => { const n = el.getAttribute("data-co"); if (seen[n] || (window.CO_ONLY && !window.CO_ONLY.includes(+n))) return; seen[n] = 1; const b = el.getBoundingClientRect(); if (!b.height) return; const d = document.createElement("div"); d.className = "co " + (ar ? "l" : "r"); d.textContent = n;
+  d.style.top = (b.top - wr.top + Math.min(b.height / 2, 26) - 14) + "px"; if (ar) d.style.left = "-40px"; else d.style.right = "-40px"; w.appendChild(d); }); }
+window.showCallouts = v => { S.callouts = v; draw(); };
+window.addEventListener("resize", placeCallouts);
+if ("speechSynthesis" in window) { try { speechSynthesis.onvoiceschanged = () => {}; } catch (e) {} }
+try { if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
+draw();
+</script>
+
+</body></html>
