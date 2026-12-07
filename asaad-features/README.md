@@ -4,6 +4,8 @@
 
 This folder holds the three features I added. No file outside this folder was changed.
 
+**AI help:** Claude (an AI assistant by Anthropic) helped me: it wrote the code for these features and uploaded the files.
+
 **Try it:** https://woow2007ibrahem-glitch.github.io/Automated-Academic-Calendar-Application/asaad-features/
 
 ## 1. Study plan
