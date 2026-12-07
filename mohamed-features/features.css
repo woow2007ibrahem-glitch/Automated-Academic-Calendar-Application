@@ -1,0 +1,26 @@
+/* My tools — Mohamed Ouellabi (4413332). Uses the app's own colour variables. */
+.mo-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;margin:12px 0}
+.mo-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mo-card h2{margin:0;font-size:1.05em;color:var(--ink)}
+.mo-tag{font-size:.78em;background:var(--pri-soft);color:var(--pri-ink);border-radius:999px;padding:3px 10px;font-weight:600}
+.mo-next{margin:8px 0 2px;color:var(--muted);font-size:.92em}
+.mo-next b{color:var(--ink)}
+.mo-count{margin:0 0 10px;font-size:1.35em;font-weight:700;color:var(--pri-ink);font-variant-numeric:tabular-nums}
+.mo-btns{display:flex;gap:8px;flex-wrap:wrap}
+.mo-b{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--pri);background:var(--surface);color:var(--pri-ink);cursor:pointer}
+.mo-b.mo-p{background:var(--pri);color:var(--on-pri)}
+.mo-b:focus-visible,.mo-in:focus-visible,.mo-x:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.mo-back{position:fixed;inset:0;background:rgba(10,10,30,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.mo-dlg{background:var(--surface);color:var(--ink);width:min(520px,100%);max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px 22px;box-shadow:var(--sh)}
+.mo-dlg h2{margin:0 0 4px;font-size:1.2em}
+.mo-help{color:var(--muted);margin:4px 0 12px;font-size:.92em}
+.mo-l{display:block;font-weight:600;margin:10px 0 4px}
+.mo-in{font:inherit;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--edge);border-radius:12px;background:var(--soft);color:var(--ink)}
+.mo-mode{margin:14px 0 0;text-align:center;color:var(--muted);font-weight:600}
+.mo-clock{margin:0 0 12px;text-align:center;font-size:3em;font-weight:700;color:var(--pri-ink);font-variant-numeric:tabular-nums}
+.mo-dlg .mo-btns{justify-content:center;margin-top:12px}
+.mo-res{margin:14px 0 0;padding:10px 12px;border-radius:12px;font-weight:600}
+.mo-res:empty{display:none}
+.mo-ok{background:var(--ok-bg);color:var(--ok)}
+.mo-err{background:var(--err-bg);color:var(--err)}
+.mo-x{display:block;margin:16px auto 0;font:inherit;background:none;border:0;color:var(--muted);text-decoration:underline;min-height:44px;cursor:pointer}
