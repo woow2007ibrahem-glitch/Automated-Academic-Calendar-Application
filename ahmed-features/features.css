@@ -1,0 +1,38 @@
+/* My tools — Ahmed Aloufi (4410062). Uses the app's own colour variables. */
+.ah-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;margin:12px 0}
+.ah-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ah-card h2{margin:0;font-size:1.05em;color:var(--ink)}
+.ah-tag{font-size:.78em;background:var(--pri-soft);color:var(--pri-ink);border-radius:999px;padding:3px 10px;font-weight:600}
+.ah-next{margin:8px 0 2px;color:var(--muted);font-size:.92em}
+.ah-next b{color:var(--ink)}
+.ah-count{margin:0 0 10px;font-size:1.35em;font-weight:700;color:var(--pri-ink);font-variant-numeric:tabular-nums}
+.ah-btns{display:flex;gap:8px;flex-wrap:wrap}
+.ah-b{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--pri);background:var(--surface);color:var(--pri-ink);cursor:pointer}
+.ah-b.ah-p{background:var(--pri);color:var(--on-pri)}
+.ah-b:focus-visible,.ah-in:focus-visible,.ah-x:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.ah-back{position:fixed;inset:0;background:rgba(40,8,18,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.ah-dlg{background:var(--surface);color:var(--ink);width:min(520px,100%);max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px 22px;box-shadow:var(--sh)}
+.ah-dlg h2{margin:0 0 4px;font-size:1.2em}
+.ah-help{color:var(--muted);margin:4px 0 12px;font-size:.92em}
+.ah-l{display:block;font-weight:600;margin:10px 0 4px}
+.ah-in{font:inherit;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--edge);border-radius:12px;background:var(--soft);color:var(--ink)}
+.ah-mode{margin:14px 0 0;text-align:center;color:var(--muted);font-weight:600}
+.ah-clock{margin:0 0 12px;text-align:center;font-size:3em;font-weight:700;color:var(--pri-ink);font-variant-numeric:tabular-nums}
+.ah-dlg .ah-btns{justify-content:center;margin-top:12px}
+.ah-res{margin:14px 0 0;padding:10px 12px;border-radius:12px;font-weight:600}
+.ah-res:empty{display:none}
+.ah-ok{background:var(--ok-bg);color:var(--ok)}
+.ah-err{background:var(--err-bg);color:var(--err)}
+.ah-x{display:block;margin:16px auto 0;font:inherit;background:none;border:0;color:var(--muted);text-decoration:underline;min-height:44px;cursor:pointer}
+.ah-stats{display:flex;gap:8px;margin:10px 0}
+.ah-stat{flex:1;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.ah-stat b{display:block;font-size:1.5em;color:var(--pri-ink)}
+.ah-stat span{font-size:.82em;color:var(--muted)}
+.ah-list{list-style:none;margin:0 0 12px;padding:0}
+.ah-list li{padding:8px 0;border-top:1px solid var(--line);font-size:.95em}
+.ah-when{color:var(--muted);font-size:.88em}
+.ah-k{font-size:.75em;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--pri-soft);color:var(--pri-ink)}
+.ah-k.ah-exam{color:var(--exam)}.ah-k.ah-quiz{color:var(--quiz)}.ah-k.ah-due{color:var(--due)}
+.ah-ta{min-height:110px;resize:vertical;line-height:1.5}
+.ah-count{margin:4px 0 0;color:var(--muted);font-size:.85em}
+.ah-help{color:var(--muted);margin:4px 0 12px;font-size:.92em}
